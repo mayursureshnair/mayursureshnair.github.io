@@ -1,0 +1,2476 @@
+<!DOCTYPE html>
+<!--
+  CONTROL PLANE — Mayur Suresh Nair Portfolio
+  Single-file HTML/CSS/vanilla JS + GSAP enhancement.
+
+  QUICK START
+  1. Save this file as index.html.
+  2. Push it to the root of a GitHub repository.
+  3. In GitHub, open Settings → Pages.
+  4. Choose "Deploy from a branch", select main / (root), and save.
+
+  OPTIONAL GITHUB ACTIONS DEPLOYMENT
+  Create .github/workflows/pages.yml with:
+
+  name: Deploy GitHub Pages
+  on:
+    push:
+      branches: [main]
+    workflow_dispatch:
+  permissions:
+    contents: read
+    pages: write
+    id-token: write
+  concurrency:
+    group: pages
+    cancel-in-progress: true
+  jobs:
+    deploy:
+      environment:
+        name: github-pages
+        url: ${{ steps.deployment.outputs.page_url }}
+      runs-on: ubuntu-latest
+      steps:
+        - uses: actions/checkout@v4
+        - uses: actions/configure-pages@v5
+        - uses: actions/upload-pages-artifact@v3
+          with:
+            path: .
+        - id: deployment
+          uses: actions/deploy-pages@v4
+
+  If using Actions, select "GitHub Actions" under Settings → Pages → Source.
+
+  MAINTENANCE
+  - Skills: edit the .skills-wrap section.
+  - Project summaries and diagrams: edit the .project-list section.
+  - Project dialog content and repository links: edit the "cases" object.
+  - Certifications: edit .credential-grid.
+  - Résumé: edit #resume-dialog.
+  - Contact/social URLs are real public profile links.
+  - Project images use public raw.githubusercontent.com repository URLs.
+    For maximum independence, copy those images into an assets/ directory
+    and update their src attributes.
+
+  No build step or backend is required.
+-->
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mayur Suresh Nair — Cloud & DevOps Engineer</title>
+<meta name="description" content="Cloud and DevOps projects by Mayur Suresh Nair: Jenkins CI/CD, Terraform on AWS, Linux automation with Ansible, and infrastructure monitoring.">
+<meta name="author" content="Mayur Suresh Nair">
+<meta name="theme-color" content="#080a0e">
+<meta property="og:title" content="Mayur Suresh Nair — Cloud & DevOps Engineer">
+<meta property="og:description" content="Documented AWS, CI/CD, Infrastructure as Code and observability projects.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/263102851?v=4">
+<link rel="icon" href="https://avatars.githubusercontent.com/u/263102851?v=4&s=64">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#080a0e;--bg2:#0b0e13;--panel:#0e1218;--glass:rgba(14,18,24,.72);
+  --text:#edf1f4;--soft:#c4ccd4;--muted:#8d99a6;--faint:#5d6975;
+  --line:rgba(224,235,244,.11);--line2:rgba(224,235,244,.2);
+  --cyan:#6be7e5;--blue:#7794ff;--violet:#a393ff;--green:#93e9bc;
+  --shadow:0 28px 80px rgba(0,0,0,.36);--nav:rgba(8,10,14,.76);
+  --grid:rgba(160,190,215,.055);color-scheme:dark
+}
+html[data-theme="light"]{
+  --bg:#edf1f3;--bg2:#e7ecef;--panel:#f8fafb;--glass:rgba(248,250,251,.78);
+  --text:#11181f;--soft:#33424e;--muted:#53636f;--faint:#71808b;
+  --line:rgba(16,32,44,.12);--line2:rgba(16,32,44,.22);
+  --cyan:#087e85;--blue:#315aca;--violet:#715cc5;--green:#14754b;
+  --shadow:0 28px 70px rgba(30,50,65,.12);--nav:rgba(237,241,243,.82);
+  --grid:rgba(30,70,90,.06);color-scheme:light
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Inter,system-ui,sans-serif;line-height:1.65;overflow-x:hidden;
+  transition:background .45s,color .45s
+}
+body.menu-open,body.modal-open{overflow:hidden}
+::selection{background:var(--cyan);color:#071012}
+a{color:inherit;text-decoration:none}
+button,a{-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit}
+img,svg{display:block;max-width:100%}
+.shell{width:min(1400px,calc(100% - 96px));margin-inline:auto}
+.mono{font-family:"IBM Plex Mono",monospace}
+.display{font-family:Sora,sans-serif}
+.muted{color:var(--muted)}
+.cyan{color:var(--cyan)}
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0
+}
+.skip{
+  position:fixed;top:10px;left:10px;z-index:200;padding:12px 18px;
+  background:var(--text);color:var(--bg);transform:translateY(-160%);border-radius:6px
+}
+.skip:focus{transform:none}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:5px;border-radius:3px}
+
+/* Ambient depth */
+.ambient{
+  position:fixed;inset:0;z-index:-3;overflow:hidden;pointer-events:none;
+  background:radial-gradient(ellipse at 60% -20%,rgba(76,105,160,.11),transparent 52%),var(--bg)
+}
+#field{width:100%;height:100%;opacity:.8}
+.orb{
+  position:absolute;border-radius:50%;filter:blur(90px);opacity:.12;
+  will-change:transform
+}
+.orb-a{width:520px;height:520px;background:var(--blue);right:-180px;top:6%}
+.orb-b{
+  width:440px;height:440px;background:var(--cyan);left:-260px;
+  top:54%;opacity:.07
+}
+.noise{
+  position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.032;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E")
+}
+.progress{position:fixed;left:0;top:0;width:100%;height:2px;z-index:150}
+.progress span{
+  display:block;width:100%;height:100%;
+  background:linear-gradient(90deg,var(--cyan),var(--blue));
+  transform:scaleX(0);transform-origin:left
+}
+
+/* Navigation */
+.nav{
+  position:fixed;top:22px;left:50%;transform:translateX(-50%);
+  width:min(1400px,calc(100% - 64px));height:66px;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 14px 0 18px;border:1px solid transparent;border-radius:12px;
+  transition:background .35s,border .35s,box-shadow .35s,top .35s
+}
+.nav.scrolled{
+  top:12px;background:var(--nav);border-color:var(--line);
+  box-shadow:0 12px 35px rgba(0,0,0,.13);backdrop-filter:blur(20px)
+}
+.brand{
+  display:flex;align-items:center;gap:12px;
+  font-family:Sora,sans-serif;font-weight:600;letter-spacing:-.03em
+}
+.brand-mark{
+  width:33px;height:33px;border:1px solid var(--line2);border-radius:8px;
+  display:grid;place-items:center;position:relative;overflow:hidden
+}
+.brand-mark:after{
+  content:"";position:absolute;width:18px;height:1px;
+  background:var(--cyan);transform:rotate(-45deg);opacity:.65
+}
+.brand-mark svg{width:19px;position:relative;z-index:1}
+.brand small{
+  font:10px "IBM Plex Mono";letter-spacing:.12em;
+  color:var(--muted);display:block;margin-top:1px
+}
+.nav-links{display:flex;align-items:center;gap:26px;list-style:none;margin:0;padding:0}
+.nav-link{
+  font-size:12px;color:var(--muted);position:relative;
+  padding:10px 0;transition:color .25s
+}
+.nav-link:after{
+  content:"";position:absolute;bottom:2px;left:0;width:100%;height:1px;
+  background:var(--cyan);transform:scaleX(0);transform-origin:right;
+  transition:transform .3s
+}
+.nav-link:hover,.nav-link.active{color:var(--text)}
+.nav-link.active:after{transform:scaleX(1);transform-origin:left}
+.nav-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{
+  width:40px;height:40px;border:1px solid var(--line);background:transparent;
+  border-radius:8px;display:grid;place-items:center;cursor:pointer;
+  transition:background .25s,border .25s,transform .25s
+}
+.icon-btn:hover{background:var(--panel);border-color:var(--line2);transform:translateY(-2px)}
+.icon-btn svg{width:17px;height:17px}
+.nav-cta{
+  font:11px "IBM Plex Mono";letter-spacing:.04em;
+  border:1px solid var(--line);border-radius:8px;padding:11px 14px;
+  display:flex;gap:8px;align-items:center
+}
+.status-dot{
+  width:6px;height:6px;border-radius:50%;background:var(--green);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 12%,transparent)
+}
+.menu-btn{display:none}
+.mobile-menu{display:none}
+
+/* Hero */
+.hero{
+  min-height:100svh;padding:156px 0 46px;
+  display:flex;flex-direction:column;justify-content:space-between;position:relative
+}
+.hero-grid{
+  display:grid;grid-template-columns:repeat(12,1fr);
+  gap:24px;align-items:center;flex:1
+}
+.hero-copy{grid-column:1/8;position:relative;z-index:2}
+.eyebrow{
+  font:11px "IBM Plex Mono";letter-spacing:.16em;text-transform:uppercase;
+  color:var(--muted);display:flex;align-items:center;gap:12px
+}
+.eyebrow:before{content:"";width:30px;height:1px;background:var(--cyan)}
+.hero h1{
+  font-family:Sora,sans-serif;font-size:clamp(58px,6.75vw,108px);
+  line-height:.98;letter-spacing:-.068em;font-weight:500;
+  margin:32px 0 30px;max-width:950px
+}
+.hero-line{display:block;overflow:hidden;padding:0 .08em .08em 0}
+.hero-line>span{display:block}
+.hero h1 .soft-line{color:var(--muted)}
+.hero h1 .gradient-line{
+  background:linear-gradient(105deg,var(--text) 5%,var(--cyan) 50%,var(--blue) 90%);
+  -webkit-background-clip:text;background-clip:text;color:transparent
+}
+.hero-role{
+  font:12px/1.8 "IBM Plex Mono";letter-spacing:.035em;
+  color:var(--soft);max-width:650px
+}
+.hero-intro{max-width:590px;color:var(--muted);font-size:16px;margin:22px 0 30px}
+.hero-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.btn{
+  border:1px solid var(--line2);min-height:50px;padding:0 20px;border-radius:8px;
+  display:inline-flex;align-items:center;justify-content:center;gap:18px;
+  font-size:13px;font-weight:500;cursor:pointer;background:transparent;
+  position:relative;overflow:hidden;
+  transition:border .25s,color .25s,box-shadow .25s
+}
+.btn:before{
+  content:"";position:absolute;inset:0;background:var(--text);
+  transform:translateY(102%);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:-1
+}
+.btn:hover{color:var(--bg);border-color:var(--text)}
+.btn:hover:before{transform:none}
+.btn-primary{background:var(--text);color:var(--bg);border-color:var(--text)}
+.btn-primary:before{background:var(--cyan)}
+.btn-primary:hover{
+  border-color:var(--cyan);color:#071012;
+  box-shadow:0 10px 34px color-mix(in srgb,var(--cyan) 15%,transparent)
+}
+.btn svg{width:16px;height:16px;transition:transform .25s}
+.btn:hover svg{transform:translate(3px,-3px)}
+.social-row{
+  display:flex;gap:18px;margin-top:26px;
+  font:11px "IBM Plex Mono";color:var(--muted)
+}
+.social-row a{border-bottom:1px solid transparent;transition:color .25s,border .25s}
+.social-row a:hover{color:var(--cyan);border-color:var(--cyan)}
+
+/* Hero infrastructure topology */
+.hero-visual{grid-column:8/13;position:relative;perspective:1200px}
+.topology{
+  position:relative;border:1px solid var(--line);border-radius:18px;
+  background:linear-gradient(
+    145deg,
+    color-mix(in srgb,var(--panel) 93%,transparent),
+    color-mix(in srgb,var(--panel) 65%,transparent)
+  );
+  box-shadow:var(--shadow);overflow:hidden;backdrop-filter:blur(16px)
+}
+.topology:before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(110deg,transparent 30%,rgba(107,231,229,.045),transparent 70%);
+  pointer-events:none
+}
+.panel-top{
+  height:50px;padding:0 18px;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;
+  font:10px "IBM Plex Mono";letter-spacing:.1em;color:var(--muted)
+}
+.window-dots{display:flex;gap:5px}
+.window-dots i{width:5px;height:5px;border:1px solid var(--faint);border-radius:50%}
+.topology svg{width:100%;height:auto}
+.topo-label{font:500 11px "IBM Plex Mono";fill:var(--text)}
+.topo-sub{font:9px "IBM Plex Mono";fill:var(--muted)}
+.topo-box{fill:color-mix(in srgb,var(--panel) 90%,transparent);stroke:var(--line2)}
+.topo-path{fill:none;stroke:var(--line2);stroke-width:1.2}
+.flow-path{
+  fill:none;stroke:var(--cyan);stroke-width:1.4;
+  stroke-dasharray:3 11;animation:flow 9s linear infinite
+}
+.topo-pulse{fill:var(--cyan);filter:drop-shadow(0 0 4px var(--cyan))}
+.topo-icon{fill:none;stroke:var(--cyan);stroke-width:1.5}
+.topology-foot{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr 1fr}
+.topology-foot div{padding:14px 16px;border-right:1px solid var(--line)}
+.topology-foot div:last-child{border:0}
+.topology-foot small{
+  font:8px "IBM Plex Mono";letter-spacing:.1em;
+  color:var(--faint);display:block
+}
+.topology-foot strong{font:10px "IBM Plex Mono";font-weight:400;color:var(--soft)}
+.float-tag{
+  position:absolute;right:-20px;top:21%;padding:11px 14px;
+  background:var(--glass);border:1px solid var(--line);border-radius:8px;
+  backdrop-filter:blur(12px);font:10px "IBM Plex Mono";
+  color:var(--muted);box-shadow:var(--shadow)
+}
+.float-tag b{color:var(--cyan);font-weight:400}
+.hero-bottom{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px;
+  border-top:1px solid var(--line);padding-top:22px;margin-top:48px
+}
+.scroll-cue{
+  display:flex;align-items:center;gap:12px;
+  font:10px "IBM Plex Mono";color:var(--muted);letter-spacing:.1em
+}
+.scroll-cue i{width:34px;height:1px;background:var(--line2);position:relative;overflow:hidden}
+.scroll-cue i:after{
+  content:"";position:absolute;width:12px;height:1px;background:var(--cyan);
+  animation:scrollLine 2.4s ease-in-out infinite
+}
+.hero-meta{border-left:1px solid var(--line);padding-left:20px}
+.hero-meta small{
+  display:block;font:9px "IBM Plex Mono";letter-spacing:.12em;
+  color:var(--faint);text-transform:uppercase
+}
+.hero-meta span{font-size:12px;color:var(--soft)}
+
+/* Shared editorial section structure */
+.section{padding:140px 0;position:relative}
+.section-head{
+  display:grid;grid-template-columns:repeat(12,1fr);
+  gap:24px;align-items:start;margin-bottom:80px
+}
+.section-index{grid-column:1/2;font:11px "IBM Plex Mono";color:var(--cyan);padding-top:14px}
+.section-title{grid-column:2/9}
+.section-title h2{
+  font:500 clamp(40px,5vw,74px)/1.06 Sora,sans-serif;
+  letter-spacing:-.055em;margin:0
+}
+.section-title h2 em{font-style:normal;color:var(--muted)}
+.section-aside{grid-column:10/13;color:var(--muted);font-size:14px;padding-top:12px}
+.section-aside .text-link{margin-top:20px}
+.text-link{
+  display:inline-flex;align-items:center;gap:10px;
+  font:11px "IBM Plex Mono";color:var(--soft);
+  border-bottom:1px solid var(--line2);padding-bottom:5px;
+  transition:color .25s,border .25s
+}
+.text-link:hover{color:var(--cyan);border-color:var(--cyan)}
+
+/* About */
+.about-layout{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.about-statement{grid-column:1/7;padding-right:7%}
+.about-statement p{
+  font:400 clamp(25px,2.5vw,39px)/1.4 Sora,sans-serif;
+  letter-spacing:-.035em;margin:0 0 36px
+}
+.about-statement p span{color:var(--muted)}
+.about-copy{color:var(--muted);max-width:510px;font-size:15px}
+.about-bento{grid-column:7/13;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.glass-card{
+  background:var(--glass);border:1px solid var(--line);
+  border-radius:14px;position:relative;overflow:hidden;backdrop-filter:blur(14px)
+}
+.edu-card{
+  grid-column:1/-1;padding:28px;display:grid;grid-template-columns:1fr 1.2fr;
+  gap:24px;align-items:end;min-height:190px
+}
+.big-number{font:500 72px/1 Sora;color:var(--line2);letter-spacing:-.08em}
+.card-label{
+  font:9px "IBM Plex Mono";letter-spacing:.12em;
+  text-transform:uppercase;color:var(--cyan);margin-bottom:14px
+}
+.edu-card h3{font:500 19px/1.4 Sora;margin:0 0 8px}
+.edu-card p{font-size:13px;color:var(--muted);margin:0}
+.focus-card{grid-column:1/-1;padding:28px}
+.role-list{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin-top:18px}
+.role{
+  display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);
+  padding:13px 0;font-size:12px;color:var(--soft)
+}
+.role:before{content:"↗";color:var(--cyan);font-family:"IBM Plex Mono"}
+.principle-card{padding:26px;min-height:185px}
+.principle-card.wide{grid-column:1/-1;display:grid;grid-template-columns:1fr 2fr;gap:28px}
+.principle-card h3{font:500 16px Sora;margin:0 0 12px}
+.principle-card p{font-size:13px;color:var(--muted);margin:0}
+.loop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:20px}
+.loop span{font:10px "IBM Plex Mono";color:var(--soft);position:relative}
+.loop span:not(:last-child):after{
+  content:"→";position:absolute;left:calc(100% + 10px);color:var(--faint)
+}
+
+/* Technical ecosystem */
+.skills-wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.skill-card{
+  --mx:50%;--my:50%;padding:28px;min-height:260px;
+  transition:transform .35s,border-color .35s;overflow:hidden
+}
+.skill-card:before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(
+    400px circle at var(--mx) var(--my),
+    color-mix(in srgb,var(--cyan) 8%,transparent),transparent 45%
+  );
+  opacity:0;transition:opacity .35s;pointer-events:none
+}
+.skill-card:hover{border-color:var(--line2);transform:translateY(-4px)}
+.skill-card:hover:before{opacity:1}
+.skill-card.cloud{grid-column:span 4}
+.skill-card.devops{grid-column:span 8}
+.skill-card.linux{grid-column:span 5}
+.skill-card.observe{grid-column:span 7}
+.skill-card.code{grid-column:span 5}
+.skill-card.containers{grid-column:span 7}
+.skill-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;position:relative}
+.skill-icon{
+  width:38px;height:38px;border:1px solid var(--line);border-radius:9px;
+  display:grid;place-items:center;color:var(--cyan);
+  transition:transform .4s,background .3s
+}
+.skill-card:hover .skill-icon{
+  transform:rotate(-6deg);
+  background:color-mix(in srgb,var(--cyan) 6%,transparent)
+}
+.skill-icon svg{width:20px;height:20px}
+.skill-num{font:9px "IBM Plex Mono";color:var(--faint)}
+.skill-card h3{font:500 20px Sora;margin:23px 0 8px;letter-spacing:-.03em}
+.skill-card>p{font-size:12px;color:var(--muted);margin:0 0 22px;max-width:400px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;position:relative}
+.chip{
+  font:10px "IBM Plex Mono";color:var(--soft);padding:8px 10px;
+  border:1px solid var(--line);border-radius:5px;
+  background:color-mix(in srgb,var(--panel) 60%,transparent);
+  transition:transform .25s,border .25s,color .25s
+}
+.chip:hover{transform:translateY(-2px);border-color:var(--cyan);color:var(--cyan)}
+.chip.learning{border-style:dashed;color:var(--muted)}
+.chip.learning:after{
+  content:"learning";font-size:7px;margin-left:7px;
+  color:var(--violet);text-transform:uppercase
+}
+.aws-mark{font:600 58px/1 Sora;letter-spacing:-.08em;color:var(--text);margin-top:42px}
+.aws-mark span{color:var(--cyan)}
+.eco-line{height:58px;margin-top:25px;position:relative}
+.eco-line:before{
+  content:"";position:absolute;top:27px;left:5%;right:5%;
+  height:1px;background:var(--line2)
+}
+.eco-line:after{
+  content:"";position:absolute;top:27px;left:5%;width:35%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+  animation:ecosystem 4s ease-in-out infinite
+}
+.eco-nodes{display:flex;justify-content:space-between;position:relative;z-index:1}
+.eco-nodes span{
+  width:43px;height:43px;border-radius:50%;display:grid;place-items:center;
+  background:var(--panel);border:1px solid var(--line2);
+  font:9px "IBM Plex Mono";color:var(--soft)
+}
+.legend{display:flex;gap:18px;margin-top:12px;font:9px "IBM Plex Mono";color:var(--muted)}
+.legend i{display:inline-block;width:6px;height:6px;border:1px solid var(--cyan);margin-right:6px}
+.legend .learn i{border-style:dashed;border-color:var(--violet)}
+
+/* Project case studies */
+.project-section{padding-bottom:80px}
+.project-list{border-bottom:1px solid var(--line)}
+.case-study{
+  display:grid;grid-template-columns:repeat(12,1fr);gap:24px;
+  padding:82px 0 96px;border-top:1px solid var(--line);align-items:center
+}
+.case-copy{grid-column:1/5}
+.case-visual{grid-column:6/13}
+.case-study.reverse .case-copy{grid-column:9/13;grid-row:1}
+.case-study.reverse .case-visual{grid-column:1/8;grid-row:1}
+.case-kicker{
+  font:10px "IBM Plex Mono";color:var(--cyan);
+  letter-spacing:.09em;text-transform:uppercase;margin:20px 0
+}
+.case-copy h3{
+  font:500 clamp(28px,3vw,44px)/1.15 Sora;
+  letter-spacing:-.05em;margin:0 0 22px
+}
+.case-copy>p{font-size:14px;color:var(--muted);margin:0 0 24px}
+.case-number{font:11px "IBM Plex Mono";color:var(--faint)}
+.case-actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:28px}
+.case-actions .btn{min-height:46px}
+.case-tags{display:flex;gap:6px;flex-wrap:wrap}
+.case-tags span{
+  font:9px "IBM Plex Mono";color:var(--muted);
+  padding:5px 8px;border:1px solid var(--line);border-radius:4px
+}
+.project-stage{
+  border:1px solid var(--line);border-radius:16px;background:var(--panel);
+  overflow:hidden;box-shadow:var(--shadow);transform-style:preserve-3d;
+  will-change:transform;transition:border-color .35s,box-shadow .35s
+}
+.project-stage:hover{
+  border-color:color-mix(in srgb,var(--cyan) 35%,var(--line));
+  box-shadow:0 35px 90px rgba(0,0,0,.38),0 0 50px color-mix(in srgb,var(--cyan) 5%,transparent)
+}
+.stage-bar{
+  height:47px;padding:0 17px;display:flex;align-items:center;
+  justify-content:space-between;border-bottom:1px solid var(--line);
+  font:9px "IBM Plex Mono";color:var(--muted);letter-spacing:.09em
+}
+.stage-bar span:last-child{color:var(--cyan)}
+.diagram{
+  padding:24px;
+  background-image:
+    linear-gradient(var(--grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:32px 32px;min-height:380px;
+  display:grid;place-items:center;position:relative
+}
+.diagram svg{width:100%;height:auto;max-height:410px}
+.diagram .box{fill:var(--bg2);stroke:var(--line2)}
+.diagram .box-active{
+  fill:color-mix(in srgb,var(--cyan) 7%,var(--bg2));
+  stroke:color-mix(in srgb,var(--cyan) 60%,var(--line))
+}
+.diagram text{font-family:"IBM Plex Mono";fill:var(--soft);font-size:12px}
+.diagram .small{font-size:9px;fill:var(--muted)}
+.diagram .path{stroke:var(--line2);fill:none}
+.diagram .active-path{
+  stroke:var(--cyan);fill:none;stroke-dasharray:4 7;
+  animation:flow 8s linear infinite
+}
+.proof-shot{
+  margin:0 24px 24px;border:1px solid var(--line);border-radius:8px;
+  overflow:hidden;position:relative;background:var(--bg2)
+}
+.proof-shot img{
+  width:100%;height:170px;object-fit:cover;object-position:top;
+  filter:saturate(.7) brightness(.75);transition:filter .5s,transform .7s
+}
+.project-stage:hover .proof-shot img{
+  filter:saturate(.9) brightness(.9);transform:scale(1.025)
+}
+.proof-shot figcaption{
+  position:absolute;bottom:0;left:0;right:0;padding:20px 16px 12px;
+  background:linear-gradient(transparent,rgba(4,7,10,.94));
+  font:9px "IBM Plex Mono";color:#dce8ee;display:flex;justify-content:space-between
+}
+.shot-button{
+  border:0;background:transparent;padding:0;text-align:left;
+  width:calc(100% - 48px);cursor:pointer;color:inherit
+}
+.shot-button:hover figcaption{color:var(--cyan)}
+.architecture-img{
+  padding:22px;background:var(--bg2);min-height:420px;
+  display:grid;place-items:center;overflow:hidden
+}
+.architecture-img img{
+  max-height:400px;width:100%;object-fit:contain;
+  transition:opacity .25s,transform .6s;filter:saturate(.8)
+}
+.project-stage:hover .architecture-img img{transform:scale(1.02);filter:saturate(1)}
+.diagram-tabs{display:flex;gap:6px}
+.diagram-tab{
+  font:8px "IBM Plex Mono";padding:7px 9px;
+  border:1px solid transparent;background:transparent;color:var(--muted);
+  border-radius:4px;cursor:pointer
+}
+.diagram-tab.active{
+  border-color:var(--line2);color:var(--cyan);background:var(--glass)
+}
+
+/* Credentials */
+.credentials-layout{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.credentials-intro{grid-column:1/4}
+.credentials-intro p{font-size:13px;color:var(--muted)}
+.wallet-links{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-top:25px}
+.credential-grid{
+  grid-column:5/13;display:grid;grid-template-columns:1fr 1fr;
+  border-top:1px solid var(--line)
+}
+.credential{
+  padding:22px 8px 22px 0;border-bottom:1px solid var(--line);
+  display:grid;grid-template-columns:34px 1fr auto;gap:10px;
+  align-items:start;transition:padding .3s,background .3s
+}
+.credential:nth-child(odd){margin-right:24px}
+.credential:hover{
+  padding-left:10px;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--cyan) 4%,transparent),transparent)
+}
+.cred-num{font:9px "IBM Plex Mono";color:var(--faint);padding-top:4px}
+.credential h3{font:500 13px/1.5 Sora;margin:0 0 5px;letter-spacing:-.015em}
+.credential p{font:9px "IBM Plex Mono";color:var(--muted);margin:0}
+.cred-link{
+  font:10px "IBM Plex Mono";color:var(--cyan);
+  min-width:36px;min-height:36px;display:grid;place-items:center
+}
+.credential-type{
+  font:8px "IBM Plex Mono";color:var(--faint);
+  border:1px solid var(--line);padding:3px 5px;
+  border-radius:3px;white-space:nowrap
+}
+
+/* Learning */
+.learning-layout{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.learning-sticky{grid-column:1/5;align-self:start;position:sticky;top:130px}
+.learning-sticky h2{
+  font:500 clamp(40px,4.5vw,66px)/1.08 Sora;
+  letter-spacing:-.055em;margin:18px 0 24px
+}
+.learning-sticky p{color:var(--muted);font-size:14px;max-width:340px}
+.learning-list{grid-column:6/13;border-top:1px solid var(--line)}
+.learning-item{
+  display:grid;grid-template-columns:42px 1fr auto;gap:18px;
+  padding:27px 0;border-bottom:1px solid var(--line);
+  align-items:center;transition:padding .3s
+}
+.learning-item:hover{padding-left:12px}
+.learning-item .num{font:9px "IBM Plex Mono";color:var(--faint)}
+.learning-item h3{font:500 17px Sora;margin:0 0 5px;letter-spacing:-.025em}
+.learning-item p{font-size:12px;color:var(--muted);margin:0}
+.learning-status{
+  font:8px "IBM Plex Mono";letter-spacing:.08em;color:var(--muted);
+  text-transform:uppercase;display:flex;align-items:center;gap:8px
+}
+.learning-status:before{
+  content:"";width:5px;height:5px;border-radius:50%;border:1px solid var(--violet)
+}
+
+/* Contact */
+.contact{padding:150px 0 70px}
+.contact-top{
+  display:grid;grid-template-columns:repeat(12,1fr);
+  gap:24px;border-top:1px solid var(--line);padding-top:32px
+}
+.contact-top .section-index{grid-column:1/2;padding-top:5px}
+.contact-top>p{grid-column:9/13;margin:0;color:var(--muted);font-size:13px}
+.contact h2{
+  font:500 clamp(55px,8.4vw,128px)/.98 Sora;
+  letter-spacing:-.075em;margin:85px 0 65px;max-width:1250px
+}
+.contact h2 span{color:var(--muted)}
+.contact-email{
+  display:flex;align-items:center;justify-content:space-between;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:26px 0;gap:20px
+}
+.email-link{
+  font:400 clamp(18px,2.8vw,38px) Sora;
+  letter-spacing:-.035em;transition:color .25s;word-break:break-word
+}
+.email-link:hover{color:var(--cyan)}
+.contact-links{display:flex;justify-content:space-between;gap:25px;margin-top:30px;flex-wrap:wrap}
+.contact-links>div{display:flex;gap:24px}
+.footer{
+  margin-top:120px;border-top:1px solid var(--line);padding:24px 0;
+  display:flex;justify-content:space-between;
+  font:9px "IBM Plex Mono";color:var(--faint);letter-spacing:.05em
+}
+
+/* Dialogs */
+dialog{
+  color:var(--text);background:var(--bg2);border:1px solid var(--line2);
+  border-radius:18px;width:min(920px,calc(100% - 32px));max-height:88vh;
+  padding:0;box-shadow:0 50px 150px rgba(0,0,0,.6);overflow:auto
+}
+dialog::backdrop{background:rgba(2,5,8,.8);backdrop-filter:blur(10px)}
+.dialog-head{
+  position:sticky;top:0;z-index:3;background:var(--nav);
+  backdrop-filter:blur(20px);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;padding:18px 24px
+}
+.dialog-head span{font:10px "IBM Plex Mono";letter-spacing:.1em;color:var(--muted)}
+.dialog-body{padding:40px}
+.dialog-body h2{
+  font:500 clamp(30px,4vw,48px)/1.15 Sora;
+  letter-spacing:-.05em;margin:0 0 20px
+}
+.dialog-lead{font-size:16px;color:var(--muted);max-width:720px}
+.case-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin:36px 0}
+.case-detail-grid h3,.resume-dialog h3{font:500 14px Sora;margin:0 0 14px}
+.case-detail-grid ul{padding:0;list-style:none;margin:0}
+.case-detail-grid li{
+  font-size:13px;color:var(--muted);border-top:1px solid var(--line);
+  padding:12px 0 12px 17px;position:relative
+}
+.case-detail-grid li:before{
+  content:"";width:5px;height:5px;border:1px solid var(--cyan);
+  position:absolute;left:0;top:20px
+}
+.dialog-repos{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.dialog-note{
+  font:10px/1.7 "IBM Plex Mono";color:var(--muted);
+  border-left:1px solid var(--violet);padding-left:14px;margin-top:25px
+}
+.resume-dialog .resume-header{border-bottom:1px solid var(--line);padding-bottom:25px;margin-bottom:25px}
+.resume-dialog h2{margin-bottom:8px}
+.resume-contact{font:10px/1.8 "IBM Plex Mono";color:var(--muted)}
+.resume-section{margin-top:26px}
+.resume-section p,.resume-section li{font-size:12px;color:var(--muted)}
+.resume-section ul{padding-left:18px}
+.resume-projects{display:grid;gap:14px}
+.resume-project{border-top:1px solid var(--line);padding-top:12px}
+.resume-project strong{font-size:12px;color:var(--text)}
+.resume-project p{margin:5px 0}
+.toast{
+  position:fixed;left:50%;bottom:28px;z-index:200;
+  transform:translate(-50%,30px);opacity:0;background:var(--text);color:var(--bg);
+  padding:11px 18px;border-radius:7px;font:11px "IBM Plex Mono";
+  pointer-events:none;transition:opacity .25s,transform .25s
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@keyframes flow{to{stroke-dashoffset:-140}}
+@keyframes ecosystem{
+  0%{transform:translateX(0);opacity:0}
+  25%,75%{opacity:1}
+  100%{transform:translateX(170%);opacity:0}
+}
+@keyframes scrollLine{0%{left:-12px}60%,100%{left:34px}}
+@keyframes pageIn{from{opacity:0}to{opacity:1}}
+body{animation:pageIn .6s ease both}
+
+/* Tablet */
+@media(max-width:1100px){
+  .shell{width:calc(100% - 56px)}
+  .nav{width:calc(100% - 40px)}
+  .nav-links{gap:16px}
+  .nav-cta{display:none}
+  .hero-copy{grid-column:1/8}
+  .hero-visual{grid-column:8/13}
+  .hero h1{font-size:clamp(54px,7vw,78px)}
+  .float-tag{right:-8px}
+  .section-aside{grid-column:9/13}
+  .case-copy{grid-column:1/6}
+  .case-visual{grid-column:6/13}
+  .case-study.reverse .case-copy{grid-column:8/13}
+  .case-study.reverse .case-visual{grid-column:1/7}
+  .diagram{min-height:320px}
+  .credentials-intro{grid-column:1/4}
+  .credential-grid{grid-column:4/13}
+  .about-statement{grid-column:1/7}
+}
+
+/* Small tablet / navigation breakpoint */
+@media(max-width:820px){
+  html{scroll-padding-top:90px}
+  .shell{width:calc(100% - 36px)}
+  .nav{top:12px;width:calc(100% - 24px);height:58px;padding:0 10px 0 13px}
+  .nav.scrolled{top:8px}
+  .nav-links,.nav-actions>.nav-cta{display:none}
+  .menu-btn{display:grid}
+  .brand small{display:none}
+  .mobile-menu{
+    display:block;position:fixed;inset:0;z-index:95;background:var(--bg);
+    padding:110px 28px 30px;transform:translateY(-105%);visibility:hidden;
+    transition:transform .5s cubic-bezier(.7,0,.2,1),visibility .5s
+  }
+  .mobile-menu.open{transform:none;visibility:visible}
+  .mobile-menu nav{display:flex;flex-direction:column}
+  .mobile-menu a{
+    font:500 34px/1.3 Sora;letter-spacing:-.04em;padding:16px 0;
+    border-bottom:1px solid var(--line);display:flex;justify-content:space-between
+  }
+  .mobile-menu a span{font:10px "IBM Plex Mono";color:var(--faint);letter-spacing:0}
+  .mobile-menu .mobile-contact{
+    margin-top:auto;padding-top:30px;color:var(--muted);font:11px "IBM Plex Mono"
+  }
+  .hero{padding-top:120px}
+  .hero-grid{align-items:start}
+  .hero-copy{grid-column:1/-1}
+  .hero h1{font-size:clamp(50px,11vw,85px);max-width:740px}
+  .hero-intro{max-width:630px}
+  .hero-visual{grid-column:2/12;margin-top:60px}
+  .hero-bottom{grid-template-columns:1fr 1fr 1fr;margin-top:70px}
+  .scroll-cue{grid-column:1/-1;margin-bottom:8px}
+  .section{padding:100px 0}
+  .section-head{margin-bottom:55px}
+  .section-index{grid-column:1/2}
+  .section-title{grid-column:2/11}
+  .section-aside{grid-column:2/11;margin-top:10px}
+  .about-statement{grid-column:1/-1;padding:0;margin-bottom:45px}
+  .about-bento{grid-column:1/-1}
+  .skill-card.cloud,.skill-card.devops,.skill-card.linux,
+  .skill-card.observe,.skill-card.code,.skill-card.containers{grid-column:span 6}
+  .case-study{padding:65px 0}
+  .case-copy,.case-study.reverse .case-copy{grid-column:1/6}
+  .case-visual,.case-study.reverse .case-visual{grid-column:6/13}
+  .case-study.reverse .case-copy,.case-study.reverse .case-visual{grid-row:1}
+  .case-copy h3{font-size:30px}
+  .case-actions{align-items:flex-start;flex-direction:column}
+  .diagram{min-height:290px;padding:15px}
+  .proof-shot{margin:15px}
+  .shot-button{width:calc(100% - 30px)}
+  .credentials-intro{grid-column:1/-1;margin-bottom:30px}
+  .credential-grid{grid-column:1/-1}
+  .learning-sticky{grid-column:1/-1;position:static;margin-bottom:45px}
+  .learning-list{grid-column:1/-1}
+  .contact-top>p{grid-column:6/13}
+  .footer{margin-top:80px}
+}
+
+/* Mobile */
+@media(max-width:600px){
+  .shell{width:calc(100% - 28px)}
+  .hero{padding:110px 0 30px;min-height:auto}
+  .hero h1{
+    font-size:clamp(45px,13.2vw,70px);
+    letter-spacing:-.065em;margin:26px 0 24px
+  }
+  .hero-role{font-size:10px}
+  .hero-intro{font-size:14px}
+  .hero-actions{align-items:stretch}
+  .hero-actions .btn{flex:1;padding:0 13px;gap:9px;font-size:11px}
+  .social-row{margin-top:22px}
+  .hero-visual{grid-column:1/-1;margin-top:48px}
+  .float-tag{display:none}
+  .topology-foot div{padding:11px 9px}
+  .topology-foot strong{font-size:8px}
+  .hero-bottom{grid-template-columns:1fr 1fr;gap:18px;margin-top:45px}
+  .hero-meta:nth-child(4){display:none}
+  .section{padding:82px 0}
+  .section-head{display:block;margin-bottom:40px}
+  .section-index{padding:0;margin-bottom:18px}
+  .section-title h2{font-size:39px}
+  .section-aside{padding:0;margin-top:20px}
+  .about-statement p{font-size:25px}
+  .about-bento{display:block}
+  .about-bento>.glass-card{margin-bottom:12px}
+  .edu-card{display:block}
+  .big-number{font-size:52px;margin-bottom:22px}
+  .principle-card.wide{display:block}
+  .principle-card.wide .loop{margin-top:22px}
+  .role-list{grid-template-columns:1fr}
+  .loop span{font-size:8px}
+  .loop span:not(:last-child):after{left:calc(100% + 5px)}
+  .skills-wrap{display:block}
+  .skill-card{margin-bottom:12px;min-height:auto;padding:23px}
+  .aws-mark{margin-top:25px}
+  .case-study,.case-study.reverse{
+    display:flex;flex-direction:column;padding:55px 0;
+    gap:38px;align-items:stretch
+  }
+  .case-copy,.case-study.reverse .case-copy{order:1}
+  .case-visual,.case-study.reverse .case-visual{order:2}
+  .case-copy h3{font-size:32px}
+  .case-actions{flex-direction:row;align-items:center}
+  .diagram{min-height:240px}
+  .diagram text{font-size:17px}
+  .diagram .small{font-size:12px}
+  .proof-shot img{height:130px}
+  .architecture-img{min-height:280px;padding:12px}
+  .stage-bar{padding:6px 12px;min-height:54px}
+  .diagram-tab{min-height:40px}
+  .credential-grid{display:block}
+  .credential:nth-child(odd){margin:0}
+  .credential{grid-template-columns:28px 1fr auto}
+  .learning-item{grid-template-columns:28px 1fr;gap:12px}
+  .learning-status{grid-column:2}
+  .learning-item h3{font-size:15px}
+  .contact{padding-top:90px}
+  .contact-top>p{grid-column:3/13}
+  .contact h2{font-size:14vw;margin:60px 0 45px}
+  .contact-email{align-items:flex-start}
+  .contact-email .btn{padding:0 13px;min-height:43px;font-size:10px}
+  .contact-links{flex-direction:column}
+  .contact-links>div{flex-wrap:wrap}
+  .footer{flex-direction:column;gap:10px}
+  .dialog-body{padding:25px 20px}
+  .case-detail-grid{grid-template-columns:1fr;gap:25px}
+  .dialog-head{padding:14px 16px}
+  .noise{opacity:.02}
+}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*:before,*:after{animation:none!important;transition:none!important}
+  .orb,.project-stage{transform:none!important}
+}
+
+@media print{
+  body>*:not(#resume-dialog){display:none!important}
+  #resume-dialog{
+    display:block;position:static;width:100%;max-height:none;
+    border:0;background:#fff;color:#111;box-shadow:none
+  }
+  #resume-dialog::backdrop,.resume-dialog .dialog-head,.resume-dialog .no-print{display:none}
+  .resume-dialog .dialog-body{padding:0}
+  .resume-dialog *{color:#222!important}
+  .resume-dialog .resume-header{border-color:#bbb}
+  .resume-section{break-inside:avoid}
+}
+</style>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="ambient" aria-hidden="true">
+  <canvas id="field"></canvas>
+  <div class="orb orb-a"></div>
+  <div class="orb orb-b"></div>
+</div>
+<div class="noise" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+<header class="nav" id="site-nav">
+  <a class="brand" href="#home" aria-label="Mayur Nair, home">
+    <span class="brand-mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+        <path d="M4 17V7l8 10 8-10v10"/>
+        <circle cx="4" cy="7" r="1.5" fill="currentColor"/>
+        <circle cx="20" cy="7" r="1.5" fill="currentColor"/>
+      </svg>
+    </span>
+    <span>Mayur Nair<small>CLOUD / DEVOPS</small></span>
+  </a>
+
+  <ul class="nav-links" aria-label="Primary navigation">
+    <li><a class="nav-link" href="#about">About</a></li>
+    <li><a class="nav-link" href="#skills">Skills</a></li>
+    <li><a class="nav-link" href="#projects">Projects</a></li>
+    <li><a class="nav-link" href="#credentials">Credentials</a></li>
+    <li><a class="nav-link" href="#learning">Learning</a></li>
+  </ul>
+
+  <div class="nav-actions">
+    <a class="nav-cta" href="#contact"><i class="status-dot"></i>Open to internships</a>
+    <button class="icon-btn" id="theme-toggle" aria-label="Switch to light theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+      </svg>
+    </button>
+    <button class="icon-btn menu-btn" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M4 8h16M4 16h16"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+  <nav aria-label="Mobile navigation">
+    <a href="#about">About <span>01</span></a>
+    <a href="#skills">Skills <span>02</span></a>
+    <a href="#projects">Projects <span>03</span></a>
+    <a href="#credentials">Credentials <span>04</span></a>
+    <a href="#learning">Learning <span>05</span></a>
+    <a href="#contact">Contact <span>06</span></a>
+  </nav>
+  <div class="mobile-contact">
+    MAYURSURESHNAIR@GMAIL.COM<br>
+    KANNUR · KERALA · INDIA
+  </div>
+</div>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" id="home" aria-labelledby="hero-title">
+  <div class="shell hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow hero-kicker">Mayur Suresh Nair · Aspiring Cloud Engineer</div>
+      <h1 id="hero-title">
+        <span class="hero-line"><span>I build the</span></span>
+        <span class="hero-line soft-line"><span>systems behind</span></span>
+        <span class="hero-line gradient-line"><span>the software.</span></span>
+      </h1>
+      <div class="hero-role">
+        Cloud &amp; DevOps Engineer &nbsp;|&nbsp; AWS &nbsp;|&nbsp;
+        Automation &nbsp;|&nbsp; Infrastructure as Code
+      </div>
+      <p class="hero-intro">
+        First-year BCA student at Manipal University Jaipur, learning cloud
+        engineering by designing, deploying, breaking and improving real infrastructure.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary magnetic" href="#projects">
+          Explore my projects
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor">
+            <path d="M4 16 16 4M6 4h10v10"/>
+          </svg>
+        </a>
+        <button class="btn magnetic" data-open-resume>
+          View résumé
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor">
+            <path d="M5 2h7l3 3v13H5zM12 2v4h3M8 10h4M8 13h4"/>
+          </svg>
+        </button>
+      </div>
+      <div class="social-row">
+        <a href="https://github.com/mayursureshnair" target="_blank" rel="noopener">GITHUB ↗</a>
+        <a href="https://www.linkedin.com/in/mayursureshnair/" target="_blank" rel="noopener">LINKEDIN ↗</a>
+        <a href="mailto:mayursureshnair@gmail.com">EMAIL ↗</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="topology" aria-label="Reference architecture: GitHub webhook to Jenkins, Docker Hub and AWS EC2, monitored by CloudWatch and SNS">
+        <div class="panel-top">
+          <span>REFERENCE TOPOLOGY / CI-CD</span>
+          <div class="window-dots"><i></i><i></i><i></i></div>
+        </div>
+
+        <svg viewBox="0 0 560 540" role="img" aria-label="Continuous integration and deployment path">
+          <g opacity=".45" stroke="var(--grid)">
+            <path d="M40 80H520M40 160H520M40 240H520M40 320H520M40 400H520M40 480H520"/>
+            <path d="M80 40V500M160 40V500M240 40V500M320 40V500M400 40V500M480 40V500"/>
+          </g>
+
+          <path class="topo-path" d="M143 128H213V206H262"/>
+          <path class="flow-path" d="M143 128H213V206H262"/>
+          <path class="topo-path" d="M374 206H430V128H446"/>
+          <path class="flow-path" d="M374 206H430V128H446"/>
+          <path class="topo-path" d="M318 250V306"/>
+          <path class="flow-path" d="M318 250V306"/>
+          <path class="topo-path" d="M373 355H430V290H461"/>
+          <path class="flow-path" d="M373 355H430V290H461"/>
+
+          <g class="topo-node">
+            <rect class="topo-box" x="48" y="91" width="96" height="74" rx="9"/>
+            <circle class="topo-icon" cx="74" cy="119" r="9"/>
+            <path class="topo-icon" d="M69 119h10m-5-5 5 5-5 5"/>
+            <text class="topo-label" x="91" y="121">GitHub</text>
+            <text class="topo-sub" x="65" y="147">PUSH / WEBHOOK</text>
+          </g>
+
+          <g class="topo-node">
+            <rect class="topo-box" x="262" y="166" width="112" height="84" rx="9"/>
+            <path class="topo-icon" d="M287 192h20m-16-7-6 7 6 7m11-14 6 7-6 7"/>
+            <text class="topo-label" x="278" y="218">Jenkins</text>
+            <text class="topo-sub" x="278" y="235">CONTROLLER</text>
+          </g>
+
+          <g class="topo-node">
+            <rect class="topo-box" x="446" y="91" width="82" height="74" rx="9"/>
+            <path class="topo-icon" d="M461 113h14v12h-14zm3-5h8v5m-11 17h20"/>
+            <text class="topo-label" x="461" y="147">Docker Hub</text>
+          </g>
+
+          <g class="topo-node">
+            <rect class="topo-box" x="234" y="306" width="139" height="99" rx="10" style="fill:color-mix(in srgb,var(--cyan) 7%,var(--panel));stroke:var(--cyan)"/>
+            <path class="topo-icon" d="M254 334c0-8 13-8 13-15 9-3 14 3 14 9 9 0 10 13 1 13h-28"/>
+            <text class="topo-label" x="255" y="365">AWS EC2</text>
+            <text class="topo-sub" x="255" y="383">FLASK :5000</text>
+            <circle class="topo-pulse" cx="349" cy="326" r="3"/>
+          </g>
+
+          <g class="topo-node">
+            <rect class="topo-box" x="415" y="250" width="113" height="83" rx="9"/>
+            <path class="topo-icon" d="M433 290v-13m8 13v-23m8 23v-33m8 33v-18"/>
+            <text class="topo-label" x="430" y="313">CloudWatch</text>
+          </g>
+
+          <g class="topo-node">
+            <rect class="topo-box" x="94" y="389" width="98" height="68" rx="9"/>
+            <path class="topo-icon" d="M112 410h18v14h-18zm3-5h12"/>
+            <text class="topo-label" x="112" y="442">Compose</text>
+          </g>
+
+          <path class="topo-path" d="M234 355H192"/>
+          <text class="topo-sub" x="44" y="493">COMMIT → BUILD → PUSH → DEPLOY → OBSERVE</text>
+        </svg>
+
+        <div class="topology-foot">
+          <div><small>TRIGGER</small><strong>GitHub webhook</strong></div>
+          <div><small>DEPLOYMENT</small><strong>Docker Compose</strong></div>
+          <div><small>VISIBILITY</small><strong>CloudWatch + SNS</strong></div>
+        </div>
+      </div>
+      <div class="float-tag"><b>04</b> documented pipeline stages</div>
+    </div>
+  </div>
+
+  <div class="shell hero-bottom">
+    <div class="scroll-cue"><i></i>SCROLL TO INSPECT</div>
+    <div class="hero-meta"><small>Primary cloud</small><span>Amazon Web Services</span></div>
+    <div class="hero-meta"><small>Education</small><span>BCA · Manipal Jaipur</span></div>
+    <div class="hero-meta"><small>Based in</small><span>Kannur, Kerala, India</span></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about" aria-labelledby="about-title">
+  <div class="shell">
+    <div class="section-head" data-reveal>
+      <div class="section-index">01 / PROFILE</div>
+      <div class="section-title">
+        <h2 id="about-title">Learning in public.<br><em>Building for real.</em></h2>
+      </div>
+      <div class="section-aside">
+        Not a list of tools I’ve heard of—a record of systems I’ve configured,
+        tested and documented.
+      </div>
+    </div>
+
+    <div class="about-layout">
+      <div class="about-statement" data-reveal>
+        <p>I care about the path between <span>a Git push</span> and <span>a running, observable service.</span></p>
+        <div class="about-copy">
+          <p>
+            My focus is Cloud Engineering and DevOps with AWS as my primary cloud.
+            I’m developing practical skills in Linux administration, automation,
+            CI/CD, containers, Infrastructure as Code and monitoring.
+          </p>
+          <p>
+            I learn hands-on: provision the infrastructure, connect the pieces,
+            troubleshoot the failures and write down what changed. I’m now seeking
+            Cloud/DevOps internships and entry-level opportunities where I can keep
+            learning from real engineering teams.
+          </p>
+        </div>
+      </div>
+
+      <div class="about-bento" data-stagger>
+        <article class="glass-card edu-card">
+          <div>
+            <div class="card-label">Current education</div>
+            <div class="big-number">BCA.</div>
+          </div>
+          <div>
+            <h3>Manipal University Jaipur</h3>
+            <p>First-year Bachelor of Computer Applications student, strengthening computer science fundamentals alongside cloud labs.</p>
+          </div>
+        </article>
+
+        <article class="glass-card principle-card">
+          <div class="card-label">How I learn</div>
+          <h3>Build → Break → Debug</h3>
+          <p>Each project is an exercise in understanding the full system, not only making the final demo work.</p>
+        </article>
+
+        <article class="glass-card principle-card">
+          <div class="card-label">What I value</div>
+          <h3>Useful documentation</h3>
+          <p>Architecture notes, setup decisions and troubleshooting steps make a project reproducible.</p>
+        </article>
+
+        <article class="glass-card focus-card">
+          <div class="card-label">Target roles</div>
+          <div class="role-list">
+            <div class="role">Cloud Support Engineer</div>
+            <div class="role">AWS Cloud Engineer</div>
+            <div class="role">Junior DevOps Engineer</div>
+            <div class="role">Cloud / DevOps Intern</div>
+          </div>
+        </article>
+
+        <article class="glass-card principle-card wide">
+          <div>
+            <div class="card-label">The operating loop</div>
+            <h3>Infrastructure is a system,<br>not a single console page.</h3>
+          </div>
+          <div class="loop">
+            <span>PROVISION</span><span>AUTOMATE</span>
+            <span>DEPLOY</span><span>OBSERVE</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section" id="skills" aria-labelledby="skills-title">
+  <div class="shell">
+    <div class="section-head" data-reveal>
+      <div class="section-index">02 / TOOLCHAIN</div>
+      <div class="section-title"><h2 id="skills-title">My technical<br><em>ecosystem.</em></h2></div>
+      <div class="section-aside">
+        Technologies I’ve used in practical labs, with currently learning tools clearly marked.
+        <div class="legend">
+          <span><i></i>Practical use</span>
+          <span class="learn"><i></i>Learning</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="skills-wrap" data-stagger>
+      <article class="glass-card skill-card cloud">
+        <div class="skill-head">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+              <path d="M6 18a4 4 0 0 1-.5-8A6.5 6.5 0 0 1 18 8.5 4.8 4.8 0 0 1 18 18z"/>
+            </svg>
+          </div>
+          <span class="skill-num">01 / CLOUD</span>
+        </div>
+        <h3>Cloud Platforms</h3>
+        <p>My primary environment for infrastructure projects and deployment labs.</p>
+        <div class="aws-mark">AWS<span>_</span></div>
+        <div class="chips" style="margin-top:22px">
+          <span class="chip">EC2</span><span class="chip">VPC</span>
+          <span class="chip">IAM</span><span class="chip">CloudWatch</span><span class="chip">SNS</span>
+        </div>
+      </article>
+
+      <article class="glass-card skill-card devops">
+        <div class="skill-head">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+              <path d="M4 7h6v6H4zm10 4h6v6h-6zM10 10h4m-7 4v5h7"/>
+            </svg>
+          </div>
+          <span class="skill-num">02 / AUTOMATION</span>
+        </div>
+        <h3>DevOps &amp; Automation</h3>
+        <p>Connecting source control, build systems and cloud infrastructure into repeatable workflows.</p>
+        <div class="chips">
+          <span class="chip">Jenkins</span><span class="chip">Terraform</span>
+          <span class="chip">Ansible</span><span class="chip">Git &amp; GitHub</span>
+          <span class="chip">CI/CD Pipelines</span>
+        </div>
+        <div class="eco-line" aria-hidden="true">
+          <div class="eco-nodes"><span>GIT</span><span>CI</span><span>IaC</span><span>CM</span></div>
+        </div>
+      </article>
+
+      <article class="glass-card skill-card linux">
+        <div class="skill-head">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+              <rect x="3" y="4" width="18" height="16" rx="2"/>
+              <path d="m7 9 3 3-3 3m6 0h4"/>
+            </svg>
+          </div>
+          <span class="skill-num">03 / SYSTEMS</span>
+        </div>
+        <h3>Linux &amp; Operating Systems</h3>
+        <p>Service management, SSH connectivity, resource inspection and command-line troubleshooting.</p>
+        <div class="chips">
+          <span class="chip">Linux Administration</span><span class="chip">RHEL / Rocky</span>
+          <span class="chip">Ubuntu</span><span class="chip">Shell Scripting</span>
+          <span class="chip">SSH &amp; Networking</span>
+        </div>
+      </article>
+
+      <article class="glass-card skill-card observe">
+        <div class="skill-head">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+              <path d="M3 18h3v-6H3zm6 0h3V8H9zm6 0h3V4h-3zm6 0h1"/>
+            </svg>
+          </div>
+          <span class="skill-num">04 / VISIBILITY</span>
+        </div>
+        <h3>Monitoring &amp; Observability</h3>
+        <p>Turning system metrics into dashboards, actionable alerts and verified incident lifecycles.</p>
+        <div class="chips">
+          <span class="chip">Datadog</span><span class="chip">AWS CloudWatch</span>
+          <span class="chip">Prometheus</span><span class="chip">Grafana</span>
+        </div>
+        <div class="eco-line" aria-hidden="true">
+          <div class="eco-nodes"><span>CPU</span><span>LOG</span><span>ALT</span><span>OK</span></div>
+        </div>
+      </article>
+
+      <article class="glass-card skill-card code">
+        <div class="skill-head">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+              <path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/>
+            </svg>
+          </div>
+          <span class="skill-num">05 / LANGUAGE</span>
+        </div>
+        <h3>Programming &amp; Scripting</h3>
+        <p>Languages and data formats used across applications, automation and cloud configuration.</p>
+        <div class="chips">
+          <span class="chip">Python</span><span class="chip">Bash</span>
+          <span class="chip">SQL</span><span class="chip">YAML</span><span class="chip">JSON</span>
+        </div>
+      </article>
+
+      <article class="glass-card skill-card containers">
+        <div class="skill-head">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+              <path d="M3 10h18v6a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zM6 6h4v4H6zm6 0h4v4h-4zm-6 6h4m2 0h4m2 0h2"/>
+            </svg>
+          </div>
+          <span class="skill-num">06 / RUNTIME</span>
+        </div>
+        <h3>Containers &amp; Orchestration</h3>
+        <p>Building and deploying containerized applications, with Kubernetes currently being explored.</p>
+        <div class="chips">
+          <span class="chip">Docker</span>
+          <span class="chip">Docker Compose</span>
+          <span class="chip learning">Kubernetes</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section project-section" id="projects" aria-labelledby="projects-title">
+  <div class="shell">
+    <div class="section-head" data-reveal>
+      <div class="section-index">03 / CASE STUDIES</div>
+      <div class="section-title"><h2 id="projects-title">Systems, not<br><em>screenshots.</em></h2></div>
+      <div class="section-aside">
+        Three documented builds. Architecture decisions, implementation details
+        and the problems solved along the way.<br>
+        <a class="text-link" href="https://github.com/mayursureshnair?tab=repositories" target="_blank" rel="noopener">
+          All GitHub repositories ↗
+        </a>
+      </div>
+    </div>
+
+    <div class="project-list">
+
+      <!-- PROJECT 1 -->
+      <article class="case-study" data-reveal>
+        <div class="case-copy">
+          <div class="case-number">CASE / 001</div>
+          <div class="case-kicker">CI/CD · Containers · AWS</div>
+          <h3>A commit that<br>deploys itself.</h3>
+          <p>
+            A four-stage Jenkins pipeline for a containerized Flask calculator,
+            spanning a Jenkins controller and a separate EC2 worker node.
+          </p>
+          <div class="case-tags">
+            <span>Jenkins</span><span>Docker</span><span>Compose</span>
+            <span>EC2</span><span>CloudWatch</span><span>SNS</span>
+          </div>
+          <div class="case-actions">
+            <button class="btn btn-primary" data-case="cicd">
+              Open case study
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor">
+                <path d="M4 16 16 4M6 4h10v10"/>
+              </svg>
+            </button>
+            <a class="text-link" href="https://github.com/mayursureshnair/jenkins-cicd" target="_blank" rel="noopener">Source ↗</a>
+          </div>
+        </div>
+
+        <div class="case-visual">
+          <div class="project-stage tilt">
+            <div class="stage-bar"><span>PIPELINE / DECLARATIVE</span><span>04 STAGES</span></div>
+            <div class="diagram">
+              <svg viewBox="0 0 700 390" role="img" aria-label="Jenkins CI/CD architecture diagram">
+                <path class="path" d="M110 104H180V185H235"/>
+                <path class="active-path" d="M110 104H180V185H235"/>
+                <path class="path" d="M355 185H415V104H476"/>
+                <path class="active-path" d="M355 185H415V104H476"/>
+                <path class="path" d="M295 225V272"/>
+                <path class="active-path" d="M295 225V272"/>
+                <path class="path" d="M392 321H480V249H524"/>
+
+                <g>
+                  <rect class="box" x="25" y="64" width="85" height="80" rx="8"/>
+                  <text x="43" y="97">GitHub</text>
+                  <text class="small" x="40" y="119">WEBHOOK</text>
+                </g>
+                <g>
+                  <rect class="box-active" x="235" y="143" width="120" height="82" rx="8"/>
+                  <text x="257" y="177">Jenkins</text>
+                  <text class="small" x="250" y="198">CONTROLLER</text>
+                </g>
+                <g>
+                  <rect class="box" x="476" y="63" width="103" height="82" rx="8"/>
+                  <text x="493" y="96">Docker Hub</text>
+                  <text class="small" x="490" y="119">CREDENTIALS</text>
+                </g>
+                <g>
+                  <rect class="box-active" x="211" y="272" width="181" height="90" rx="8"/>
+                  <text x="236" y="308">AWS EC2 / AGENT</text>
+                  <text class="small" x="236" y="332">DOCKER COMPOSE :5000</text>
+                </g>
+                <g>
+                  <rect class="box" x="524" y="207" width="138" height="84" rx="8"/>
+                  <text x="548" y="242">CloudWatch</text>
+                  <text class="small" x="551" y="265">CPU + SNS</text>
+                </g>
+                <g>
+                  <rect class="box" x="25" y="267" width="116" height="72" rx="8"/>
+                  <text x="47" y="298">Flask app</text>
+                  <text class="small" x="47" y="318">CALCULATOR</text>
+                </g>
+                <path class="path" d="M141 303H211"/>
+                <text class="small" x="26" y="28">DISTRIBUTED TWO-NODE DEPLOYMENT</text>
+              </svg>
+            </div>
+
+            <button class="proof-shot shot-button"
+                    data-image="https://raw.githubusercontent.com/mayursureshnair/jenkins-cicd/main/images/11-pipeline-stage-view-build19.png"
+                    aria-label="Expand Jenkins pipeline screenshot">
+              <figure style="margin:0">
+                <img src="https://raw.githubusercontent.com/mayursureshnair/jenkins-cicd/main/images/11-pipeline-stage-view-build19.png"
+                     alt="Jenkins Stage View for the Flask calculator pipeline"
+                     loading="lazy" decoding="async">
+                <figcaption>
+                  <span>ACTUAL REPOSITORY CAPTURE / JENKINS STAGE VIEW</span>
+                  <span>EXPAND ↗</span>
+                </figcaption>
+              </figure>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 2 -->
+      <article class="case-study reverse" data-reveal>
+        <div class="case-copy">
+          <div class="case-number">CASE / 002</div>
+          <div class="case-kicker">Terraform · High availability · Networking</div>
+          <h3>Infrastructure<br>written as code.</h3>
+          <p>
+            A custom AWS network across two Availability Zones, with an
+            internet-facing load balancer and private EC2 capacity managed
+            by an Auto Scaling Group.
+          </p>
+          <div class="case-tags">
+            <span>Terraform</span><span>VPC</span><span>ALB</span>
+            <span>ASG</span><span>NAT</span><span>SSM</span>
+          </div>
+          <div class="case-actions">
+            <button class="btn btn-primary" data-case="terraform">
+              Open case study
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor">
+                <path d="M4 16 16 4M6 4h10v10"/>
+              </svg>
+            </button>
+            <a class="text-link" href="https://github.com/mayursureshnair/multi-az-terraform" target="_blank" rel="noopener">Source ↗</a>
+          </div>
+        </div>
+
+        <div class="case-visual">
+          <div class="project-stage tilt">
+            <div class="stage-bar"><span>AWS / MULTI-AZ VPC</span><span>TERRAFORM MANAGED</span></div>
+            <div class="diagram">
+              <svg viewBox="0 0 700 420" role="img" aria-label="Multi Availability Zone Terraform architecture">
+                <rect class="box" x="18" y="30" width="664" height="370" rx="12" stroke-dasharray="4 5"/>
+                <text class="small" x="36" y="54">CUSTOM VPC</text>
+
+                <path class="active-path" d="M350 12V83"/>
+                <rect class="box-active" x="297" y="72" width="106" height="43" rx="7"/>
+                <text x="318" y="98">PUBLIC ALB</text>
+
+                <rect class="box" x="50" y="140" width="280" height="230" rx="10"/>
+                <rect class="box" x="370" y="140" width="280" height="230" rx="10"/>
+                <text x="70" y="168">AVAILABILITY ZONE A</text>
+                <text x="390" y="168">AVAILABILITY ZONE B</text>
+
+                <rect class="box" x="70" y="190" width="240" height="48" rx="6"/>
+                <rect class="box" x="390" y="190" width="240" height="48" rx="6"/>
+                <text class="small" x="84" y="211">PUBLIC SUBNET</text>
+                <text class="small" x="499" y="219">NAT</text>
+                <text class="small" x="84" y="228">ROUTE TO IGW</text>
+                <text class="small" x="404" y="211">PUBLIC SUBNET</text>
+                <text class="small" x="404" y="228">ROUTE TO IGW</text>
+                <text class="small" x="579" y="219">NAT</text>
+
+                <rect class="box-active" x="70" y="260" width="240" height="85" rx="6"/>
+                <rect class="box-active" x="390" y="260" width="240" height="85" rx="6"/>
+                <text class="small" x="84" y="282">PRIVATE SUBNET</text>
+                <text class="small" x="404" y="282">PRIVATE SUBNET</text>
+
+                <rect class="box" x="100" y="296" width="74" height="32" rx="5"/>
+                <rect class="box" x="205" y="296" width="74" height="32" rx="5"/>
+                <rect class="box" x="420" y="296" width="74" height="32" rx="5"/>
+                <rect class="box" x="525" y="296" width="74" height="32" rx="5"/>
+                <text class="small" x="120" y="316">EC2</text>
+                <text class="small" x="225" y="316">EC2</text>
+                <text class="small" x="440" y="316">EC2</text>
+                <text class="small" x="545" y="316">EC2</text>
+
+                <path class="active-path" d="M320 115 190 185V260M380 115 510 185V260"/>
+                <text class="small" x="250" y="390">AUTO SCALING GROUP · PRIVATE HTTP FROM ALB ONLY</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 3 -->
+      <article class="case-study" data-reveal>
+        <div class="case-copy">
+          <div class="case-number">CASE / 003</div>
+          <div class="case-kicker">Linux · Configuration · Observability</div>
+          <h3>Configure the fleet.<br>Watch the signal.</h3>
+          <p>
+            Two connected infrastructure labs: agentless multi-server
+            configuration with Ansible, and EC2 telemetry with Datadog
+            dashboards and verified alert recovery.
+          </p>
+          <div class="case-tags">
+            <span>Linux</span><span>Ansible</span><span>AWS CLI</span>
+            <span>SSH</span><span>Datadog</span><span>stress-ng</span>
+          </div>
+          <div class="case-actions">
+            <button class="btn btn-primary" data-case="linux">
+              Open case study
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor">
+                <path d="M4 16 16 4M6 4h10v10"/>
+              </svg>
+            </button>
+            <a class="text-link" href="https://github.com/mayursureshnair/ansible" target="_blank" rel="noopener">Source ↗</a>
+          </div>
+        </div>
+
+        <div class="case-visual">
+          <div class="project-stage tilt">
+            <div class="stage-bar">
+              <div class="diagram-tabs" role="group" aria-label="Lab architecture">
+                <button class="diagram-tab active" aria-pressed="true" data-lab-image="ansible">ANSIBLE / CONFIG</button>
+                <button class="diagram-tab" aria-pressed="false" data-lab-image="datadog">DATADOG / OBSERVE</button>
+              </div>
+              <span>REPOSITORY DIAGRAM</span>
+            </div>
+            <div class="architecture-img">
+              <img id="lab-architecture"
+                   src="https://raw.githubusercontent.com/mayursureshnair/ansible/main/images/architecture-diagram.png"
+                   alt="Ansible controller managing public and private EC2 servers"
+                   loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- CREDENTIALS -->
+<section class="section" id="credentials" aria-labelledby="credentials-title">
+  <div class="shell">
+    <div class="section-head" data-reveal>
+      <div class="section-index">04 / CREDENTIALS</div>
+      <div class="section-title"><h2 id="credentials-title">Proof of<br><em>continued learning.</em></h2></div>
+      <div class="section-aside">
+        Certifications and training credentials that complement—not overshadow—the project work.
+      </div>
+    </div>
+
+    <div class="credentials-layout">
+      <div class="credentials-intro" data-reveal>
+        <div class="card-label">Public credential profiles</div>
+        <p>
+          Individual verification is linked where a public credential URL is
+          available. The complete collection can be inspected in these profiles.
+        </p>
+        <div class="wallet-links">
+          <a class="text-link" href="https://www.credly.com/users/mayursureshnair/badges" target="_blank" rel="noopener">Credly wallet ↗</a>
+          <a class="text-link" href="https://www.credential.net/profile/mayursureshnair/wallet" target="_blank" rel="noopener">Accredible wallet ↗</a>
+        </div>
+      </div>
+
+      <div class="credential-grid" data-stagger>
+        <article class="credential">
+          <span class="cred-num">01</span>
+          <div><h3>Microsoft Azure Fundamentals (AZ-900)</h3><p>Microsoft</p></div>
+          <span class="credential-type">CERT</span>
+        </article>
+        <article class="credential">
+          <span class="cred-num">02</span>
+          <div><h3>GitHub Foundations (GH-900)</h3><p>GitHub</p></div>
+          <span class="credential-type">CERT</span>
+        </article>
+        <article class="credential">
+          <span class="cred-num">03</span>
+          <div><h3>AWS Cloud Quest: Solutions Architect</h3><p>AWS Training and Certification</p></div>
+          <a class="cred-link" href="https://www.credly.com/badges/e7d99119-a31c-4c39-966e-42cc680b4310" target="_blank" rel="noopener" aria-label="Verify AWS Cloud Quest Solutions Architect credential">↗</a>
+        </article>
+        <article class="credential">
+          <span class="cred-num">04</span>
+          <div><h3>AWS Cloud Quest: Cloud Practitioner</h3><p>AWS Training and Certification</p></div>
+          <a class="cred-link" href="https://www.credly.com/badges/769b0bea-60c9-4178-b386-9238d60fc036" target="_blank" rel="noopener" aria-label="Verify AWS Cloud Quest Cloud Practitioner credential">↗</a>
+        </article>
+        <article class="credential">
+          <span class="cred-num">05</span>
+          <div><h3>AWS Cloud Quest: Generative AI Practitioner</h3><p>AWS Training and Certification</p></div>
+          <span class="credential-type">BADGE</span>
+        </article>
+        <article class="credential">
+          <span class="cred-num">06</span>
+          <div><h3>ZEDEDA Certified Edge Computing Associate</h3><p>ZEDEDA · ZCEA</p></div>
+          <span class="credential-type">CERT</span>
+        </article>
+        <article class="credential">
+          <span class="cred-num">07</span>
+          <div><h3>AI Infrastructure and Operations Fundamentals</h3><p>NVIDIA</p></div>
+          <span class="credential-type">COURSE</span>
+        </article>
+        <article class="credential">
+          <span class="cred-num">08</span>
+          <div><h3>Fortinet NSE 1 Certified in Cybersecurity</h3><p>Fortinet</p></div>
+          <span class="credential-type">CERT</span>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEARNING -->
+<section class="section" id="learning" aria-labelledby="learning-title">
+  <div class="shell learning-layout">
+    <div class="learning-sticky" data-reveal>
+      <div class="section-index">05 / ON MY BENCH</div>
+      <h2 id="learning-title">Currently<br>learning.</h2>
+      <p>A focused learning queue built around stronger systems fundamentals and more reliable cloud operations.</p>
+      <a class="text-link" href="https://github.com/mayursureshnair" target="_blank" rel="noopener">Follow the work on GitHub ↗</a>
+    </div>
+
+    <div class="learning-list" data-stagger>
+      <article class="learning-item">
+        <span class="num">01</span>
+        <div><h3>Linux internals</h3><p>Processes, systemd, permissions, storage and resource behavior.</p></div>
+        <span class="learning-status">Deepening</span>
+      </article>
+      <article class="learning-item">
+        <span class="num">02</span>
+        <div><h3>Python &amp; scripting</h3><p>Small automation tools and stronger scripting fundamentals.</p></div>
+        <span class="learning-status">Practising</span>
+      </article>
+      <article class="learning-item">
+        <span class="num">03</span>
+        <div><h3>AWS architecture</h3><p>Network isolation, IAM, resilient compute and design trade-offs.</p></div>
+        <span class="learning-status">Building</span>
+      </article>
+      <article class="learning-item">
+        <span class="num">04</span>
+        <div><h3>Terraform &amp; Ansible</h3><p>Repeatable provisioning and clearer configuration workflows.</p></div>
+        <span class="learning-status">Deepening</span>
+      </article>
+      <article class="learning-item">
+        <span class="num">05</span>
+        <div><h3>Kubernetes &amp; orchestration</h3><p>Core objects, scheduling, services and container orchestration concepts.</p></div>
+        <span class="learning-status">Exploring</span>
+      </article>
+      <article class="learning-item">
+        <span class="num">06</span>
+        <div><h3>Monitoring &amp; observability</h3><p>Metrics, useful alerts and understanding system behavior under load.</p></div>
+        <span class="learning-status">Practising</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="shell">
+    <div class="contact-top" data-reveal>
+      <div class="section-index">06 / CONTACT</div>
+      <p>
+        Interested in Cloud/DevOps internships, junior opportunities and
+        conversations with engineers who enjoy building reliable systems.
+      </p>
+    </div>
+
+    <h2 id="contact-title" data-reveal>
+      Let’s build what’s next.<br><span>One system at a time.</span>
+    </h2>
+
+    <div class="contact-email" data-reveal>
+      <a class="email-link" href="mailto:mayursureshnair@gmail.com">mayursureshnair@gmail.com</a>
+      <button class="btn" id="copy-email">
+        Copy email
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor">
+          <rect x="6" y="6" width="10" height="11" rx="1"/>
+          <path d="M13 6V3H3v11h3"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="contact-links">
+      <div>
+        <a class="text-link" href="https://github.com/mayursureshnair" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="text-link" href="https://www.linkedin.com/in/mayursureshnair/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <button class="text-link" data-open-resume style="background:none;border-left:0;border-right:0;border-top:0;cursor:pointer">Résumé ↗</button>
+      </div>
+      <span class="mono muted" style="font-size:10px">Kannur · Kerala · India</span>
+    </div>
+
+    <footer class="footer">
+      <span>© <span id="year"></span> MAYUR SURESH NAIR</span>
+      <span>DESIGNED AROUND THE WORK, NOT THE HYPE.</span>
+      <a href="#home">BACK TO TOP ↑</a>
+    </footer>
+  </div>
+</section>
+</main>
+
+<!-- PROJECT DETAILS -->
+<dialog id="case-dialog" aria-labelledby="case-dialog-title">
+  <div class="dialog-head">
+    <span>PROJECT / IMPLEMENTATION NOTES</span>
+    <button class="icon-btn" data-close-dialog aria-label="Close case study">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <path d="m6 6 12 12M18 6 6 18"/>
+      </svg>
+    </button>
+  </div>
+  <div class="dialog-body" id="case-dialog-body"></div>
+</dialog>
+
+<!-- PRINTABLE RÉSUMÉ -->
+<dialog id="resume-dialog" class="resume-dialog" aria-labelledby="resume-title">
+  <div class="dialog-head">
+    <span>RÉSUMÉ / MAYUR SURESH NAIR</span>
+    <div style="display:flex;gap:8px">
+      <button class="btn no-print" id="print-resume" style="min-height:38px;padding:0 12px;font-size:10px">Print / Save PDF</button>
+      <button class="icon-btn no-print" data-close-dialog aria-label="Close résumé">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="m6 6 12 12M18 6 6 18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="dialog-body">
+    <div class="resume-header">
+      <h2 id="resume-title">Mayur Suresh Nair</h2>
+      <div class="resume-contact">
+        Cloud &amp; DevOps Engineer | AWS | Automation | Infrastructure as Code<br>
+        mayursureshnair@gmail.com · Kannur, Kerala, India<br>
+        github.com/mayursureshnair · linkedin.com/in/mayursureshnair
+      </div>
+    </div>
+
+    <section class="resume-section">
+      <h3>PROFILE</h3>
+      <p>First-year BCA student building practical Cloud Engineering and DevOps skills through documented AWS infrastructure, CI/CD, Linux automation and monitoring projects.</p>
+    </section>
+
+    <section class="resume-section">
+      <h3>EDUCATION</h3>
+      <p><strong>Bachelor of Computer Applications</strong><br>Manipal University Jaipur · First year</p>
+    </section>
+
+    <section class="resume-section">
+      <h3>TECHNICAL SKILLS</h3>
+      <p>
+        <strong>Cloud:</strong> AWS (EC2, VPC, IAM, CloudWatch, SNS) &nbsp;
+        <strong>DevOps:</strong> Jenkins, Terraform, Ansible, Git/GitHub, CI/CD<br>
+        <strong>Systems:</strong> Linux administration, Ubuntu, RHEL/Rocky Linux, SSH, networking &nbsp;
+        <strong>Containers:</strong> Docker, Docker Compose; Kubernetes (learning)<br>
+        <strong>Observability:</strong> Datadog, CloudWatch, Prometheus, Grafana &nbsp;
+        <strong>Languages:</strong> Python, Bash, SQL, YAML, JSON
+      </p>
+    </section>
+
+    <section class="resume-section">
+      <h3>SELECTED PROJECTS</h3>
+      <div class="resume-projects">
+        <div class="resume-project">
+          <strong>Jenkins CI/CD for a Containerized Flask Calculator</strong>
+          <p>Four-stage pipeline across a Jenkins controller and EC2 worker using GitHub webhooks, Docker Hub credentials and Docker Compose; CloudWatch and SNS monitoring.</p>
+        </div>
+        <div class="resume-project">
+          <strong>Multi-AZ AWS Infrastructure with Terraform</strong>
+          <p>Custom VPC with public/private subnets in two AZs, ALB, private EC2 Auto Scaling, NAT gateways and SSM-based access.</p>
+        </div>
+        <div class="resume-project">
+          <strong>Ansible Configuration &amp; Datadog Observability Labs</strong>
+          <p>Passwordless SSH and group-based server configuration across public/private targets; Datadog dashboards and stress-tested alert lifecycle on EC2.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="resume-section">
+      <h3>CERTIFICATIONS &amp; TRAINING</h3>
+      <p>Microsoft Azure Fundamentals (AZ-900) · GitHub Foundations (GH-900) · AWS Cloud Quest: Solutions Architect · AWS Cloud Quest: Cloud Practitioner · AWS Cloud Quest: Generative AI Practitioner · ZEDEDA ZCEA · NVIDIA AI Infrastructure and Operations Fundamentals · Fortinet NSE 1</p>
+    </section>
+
+    <section class="resume-section">
+      <h3>TARGET ROLES</h3>
+      <p>Cloud Support Engineer · AWS Cloud Engineer · Junior DevOps Engineer · Cloud/DevOps Intern</p>
+    </section>
+  </div>
+</dialog>
+
+<!-- EXPANDED SCREENSHOT -->
+<dialog id="image-dialog" aria-label="Expanded project screenshot">
+  <div class="dialog-head">
+    <span>REPOSITORY / PROJECT CAPTURE</span>
+    <button class="icon-btn" data-close-dialog aria-label="Close screenshot">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <path d="m6 6 12 12M18 6 6 18"/>
+      </svg>
+    </button>
+  </div>
+  <div style="padding:18px">
+    <img id="expanded-image" alt="Expanded Jenkins pipeline screenshot" style="width:100%;border-radius:8px">
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite">Email copied</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Person",
+  "name":"Mayur Suresh Nair",
+  "description":"First-year BCA student focused on Cloud Engineering and DevOps",
+  "url":"https://mayursureshnair.github.io/",
+  "image":"https://avatars.githubusercontent.com/u/263102851?v=4",
+  "email":"mailto:mayursureshnair@gmail.com",
+  "sameAs":[
+    "https://github.com/mayursureshnair",
+    "https://www.linkedin.com/in/mayursureshnair/"
+  ],
+  "affiliation":{
+    "@type":"CollegeOrUniversity",
+    "name":"Manipal University Jaipur"
+  },
+  "knowsAbout":["AWS","DevOps","Jenkins","Terraform","Ansible","Docker","Linux"]
+}
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<script>
+(function(){
+  'use strict';
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var root = document.documentElement;
+  var body = document.body;
+
+  var $ = function(selector, context){
+    return (context || document).querySelector(selector);
+  };
+  var $ = function(selector, context){
+    return Array.prototype.slice.call(
+      (context || document).querySelectorAll(selector)
+    );
+  };
+
+  $('#year').textContent = new Date().getFullYear();
+
+  /* Theme */
+  var savedTheme = null;
+  try { savedTheme = localStorage.getItem('msn-theme'); } catch(e) {}
+
+  function applyTheme(theme){
+    root.setAttribute('data-theme', theme);
+
+    var toggle = $('#theme-toggle');
+    toggle.setAttribute(
+      'aria-label',
+      'Switch to ' + (theme === 'dark' ? 'light' : 'dark') + ' theme'
+    );
+
+    toggle.innerHTML = theme === 'dark'
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 15.2A8 8 0 0 1 8.8 4 8.2 8.2 0 1 0 20 15.2z"/></svg>';
+
+    var meta = $('meta[name="theme-color"]');
+    if(meta){
+      meta.content = theme === 'dark' ? '#080a0e' : '#edf1f3';
+    }
+
+    try { localStorage.setItem('msn-theme', theme); } catch(e) {}
+  }
+
+  applyTheme(savedTheme === 'light' ? 'light' : 'dark');
+
+  $('#theme-toggle').addEventListener('click', function(){
+    applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  /* Mobile navigation */
+  var mainContent = $('#main');
+  var menu = $('#mobile-menu');
+  var menuButton = $('#menu-toggle');
+  var menuOpen = false;
+
+  function setMenu(open){
+    menuOpen = open;
+    mainContent.inert = open;
+    menu.classList.toggle('open', open);
+    menu.setAttribute('aria-hidden', String(!open));
+    body.classList.toggle('menu-open', open);
+    menuButton.setAttribute('aria-expanded', String(open));
+    menuButton.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+
+    menuButton.innerHTML = open
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m6 6 12 12M18 6 6 18"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 8h16M4 16h16"/></svg>';
+  }
+
+  menuButton.addEventListener('click', function(){
+    setMenu(!menuOpen);
+  });
+
+  $('a', menu).forEach(function(link){
+    link.addEventListener('click', function(){
+      setMenu(false);
+    });
+  });
+
+  window.matchMedia('(min-width: 821px)').addEventListener('change', function(event){
+    if(event.matches && menuOpen){
+      setMenu(false);
+    }
+  });
+
+  document.addEventListener('keydown', function(event){
+    if(event.key === 'Escape' && menuOpen){
+      setMenu(false);
+      menuButton.focus();
+    }
+  });
+
+  /* Reading progress and active section */
+  var ticking = false;
+
+  function updateScroll(){
+    var y = window.scrollY;
+    var max = document.documentElement.scrollHeight - innerHeight;
+
+    $('#progress-bar').style.transform =
+      'scaleX(' + (max > 0 ? y / max : 0) + ')';
+
+    $('#site-nav').classList.toggle('scrolled', y > 24);
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', function(){
+    if(!ticking){
+      requestAnimationFrame(updateScroll);
+      ticking = true;
+    }
+  }, {passive:true});
+
+  updateScroll();
+
+  var sectionObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(!entry.isIntersecting) return;
+
+      $('.nav-link').forEach(function(link){
+        var active = link.getAttribute('href') === '#' + entry.target.id;
+        link.classList.toggle('active', active);
+
+        if(active){
+          link.setAttribute('aria-current', 'location');
+        }else{
+          link.removeAttribute('aria-current');
+        }
+      });
+    });
+  }, {rootMargin:'-25% 0px -65% 0px'});
+
+  ['about','skills','projects','credentials','learning','contact'].forEach(function(id){
+    var section = document.getElementById(id);
+    if(section) sectionObserver.observe(section);
+  });
+
+  /* Native accessible dialogs */
+  function openDialog(dialog){
+    $('dialog[open]').forEach(function(open){
+      open.close();
+    });
+
+    dialog.showModal();
+    body.classList.add('modal-open');
+  }
+
+  $('[data-close-dialog]').forEach(function(button){
+    button.addEventListener('click', function(){
+      button.closest('dialog').close();
+    });
+  });
+
+  $('dialog').forEach(function(dialog){
+    dialog.addEventListener('click', function(event){
+      if(event.target === dialog){
+        dialog.close();
+      }
+    });
+
+    dialog.addEventListener('close', function(){
+      if(!$('dialog[open]')){
+        body.classList.remove('modal-open');
+      }
+    });
+  });
+
+  $('[data-open-resume]').forEach(function(button){
+    button.addEventListener('click', function(){
+      openDialog($('#resume-dialog'));
+    });
+  });
+
+  $('#print-resume').addEventListener('click', function(){
+    window.print();
+  });
+
+  /* Repository-grounded project data */
+  var cases = {
+    cicd:{
+      number:'001',
+      title:'Automated CI/CD for a Flask calculator',
+      lead:'A Jenkins declarative pipeline connects a GitHub push to a container deployment on AWS EC2, with monitoring around the infrastructure.',
+      buildTitle:'Implementation',
+      build:[
+        'Two Ubuntu EC2 nodes: a Jenkins controller and a separate SSH worker agent.',
+        'GitHub webhook triggers four stages: clone, image build, Docker Hub push and deployment.',
+        'Docker Hub credentials are bound at runtime with Jenkins withCredentials.',
+        'Docker Compose recreates the service and resolves the earlier host-port conflict on redeployment.'
+      ],
+      testTitle:'Validation & observability',
+      test:[
+        'CloudWatch dashboard tracks EC2 CPU, status checks and network metrics.',
+        'An SNS email subscription is connected to a CPU utilization alarm.',
+        'stress-ng was used to verify alarm and recovery notifications.',
+        'The repository contains the Jenkinsfile, application files and pipeline screenshots.'
+      ],
+      repos:[
+        ['Pipeline repository','https://github.com/mayursureshnair/jenkins-cicd']
+      ]
+    },
+
+    terraform:{
+      number:'002',
+      title:'Multi-AZ AWS infrastructure with Terraform',
+      lead:'A fault-tolerant web architecture provisioned through modular Terraform configuration, separating public entry points from private application compute.',
+      buildTitle:'Architecture',
+      build:[
+        'Custom VPC with two public and two private subnets across two Availability Zones.',
+        'Internet Gateway and two NAT gateways provide AZ-specific outbound access.',
+        'An internet-facing Application Load Balancer performs HTTP health checks.',
+        'EC2 launch template and Auto Scaling Group manage private application instances.'
+      ],
+      testTitle:'Security & validation',
+      test:[
+        'Separate security groups restrict backend HTTP access to the ALB.',
+        'An EC2 IAM role supports Systems Manager Session Manager without public SSH.',
+        'Apache user data displays instance IDs and Availability Zones.',
+        'Tested ALB distribution, instance replacement and application access during replacement.'
+      ],
+      repos:[
+        ['Terraform repository','https://github.com/mayursureshnair/multi-az-terraform']
+      ]
+    },
+
+    linux:{
+      number:'003',
+      title:'Linux automation & infrastructure observability',
+      lead:'A pair of hands-on labs covering agentless configuration across multiple AWS servers and the complete monitoring lifecycle on EC2.',
+      buildTitle:'Configuration management',
+      build:[
+        'AWS CLI and console resources create a controller plus public and private Ubuntu targets.',
+        'ED25519 keys enable passwordless SSH from the Ansible controller.',
+        'Inventory groups drive playbooks for Nginx, Git, Docker and PostgreSQL.',
+        'Ad-hoc commands verify services and perform one-off package management.'
+      ],
+      testTitle:'Monitoring & incident response',
+      test:[
+        'Datadog Agent v7 reports CPU, load, memory and disk metrics.',
+        'A custom dashboard and dual-threshold monitor provide visibility.',
+        'stress-ng generates synthetic CPU load to test warning and alert states.',
+        'Email notifications and metric graphs verify the return to a recovered state.'
+      ],
+      repos:[
+        ['Ansible lab','https://github.com/mayursureshnair/ansible'],
+        ['Datadog lab','https://github.com/mayursureshnair/datadog-ec2-monitoring']
+      ],
+      note:'The separate rhel-ansible-lab repository is currently marked “on progress”; this case study therefore links only to the documented Ansible and Datadog implementations.'
+    }
+  };
+
+  $('[data-case]').forEach(function(button){
+    button.addEventListener('click', function(){
+      var data = cases[button.getAttribute('data-case')];
+
+      var makeList = function(items){
+        return items.map(function(item){
+          return '<li>' + item + '</li>';
+        }).join('');
+      };
+
+      var links = data.repos.map(function(repo){
+        return '<a class="btn" target="_blank" rel="noopener" href="' +
+          repo[1] + '">' + repo[0] + ' ↗</a>';
+      }).join('');
+
+      $('#case-dialog-body').innerHTML =
+        '<div class="case-number">CASE / ' + data.number + '</div>' +
+        '<h2 id="case-dialog-title">' + data.title + '</h2>' +
+        '<p class="dialog-lead">' + data.lead + '</p>' +
+        '<div class="case-detail-grid">' +
+          '<section><h3>' + data.buildTitle + '</h3><ul>' +
+            makeList(data.build) +
+          '</ul></section>' +
+          '<section><h3>' + data.testTitle + '</h3><ul>' +
+            makeList(data.test) +
+          '</ul></section>' +
+        '</div>' +
+        '<div class="dialog-repos">' + links + '</div>' +
+        (data.note ? '<p class="dialog-note">' + data.note + '</p>' : '');
+
+      openDialog($('#case-dialog'));
+    });
+  });
+
+  /* Real repository media */
+  $('[data-image]').forEach(function(button){
+    button.addEventListener('click', function(){
+      $('#expanded-image').src = button.getAttribute('data-image');
+      openDialog($('#image-dialog'));
+    });
+  });
+
+  var labSources = {
+    ansible:{
+      src:'https://raw.githubusercontent.com/mayursureshnair/ansible/main/images/architecture-diagram.png',
+      alt:'Ansible controller managing public and private EC2 servers'
+    },
+    datadog:{
+      src:'https://raw.githubusercontent.com/mayursureshnair/datadog-ec2-monitoring/main/screenshots/architecture-diagram.png',
+      alt:'AWS EC2 and Datadog observability architecture'
+    }
+  };
+
+  $('[data-lab-image]').forEach(function(button){
+    button.addEventListener('click', function(){
+      var image = $('#lab-architecture');
+      var key = button.getAttribute('data-lab-image');
+
+      $('[data-lab-image]').forEach(function(tab){
+        var active = tab === button;
+        tab.classList.toggle('active', active);
+        tab.setAttribute('aria-pressed', String(active));
+      });
+
+      image.style.opacity = '0';
+
+      setTimeout(function(){
+        image.src = labSources[key].src;
+        image.alt = labSources[key].alt;
+        image.onload = function(){
+          image.style.opacity = '1';
+        };
+      }, reduce ? 0 : 180);
+    });
+  });
+
+  $('.architecture-img img,.proof-shot img').forEach(function(image){
+    image.addEventListener('error', function(){
+      image.alt = 'Project image could not be loaded. Open the linked repository to view it.';
+      image.style.opacity = '.25';
+    });
+  });
+
+  /* Contact */
+  function toast(message){
+    var element = $('#toast');
+    element.textContent = message;
+    element.classList.add('show');
+
+    setTimeout(function(){
+      element.classList.remove('show');
+    }, 2200);
+  }
+
+  $('#copy-email').addEventListener('click', function(){
+    var email = 'mayursureshnair@gmail.com';
+
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(email)
+        .then(function(){ toast('Email copied'); })
+        .catch(function(){ location.href = 'mailto:' + email; });
+    }else{
+      var area = document.createElement('textarea');
+      area.value = email;
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      body.appendChild(area);
+      area.select();
+
+      try{
+        document.execCommand('copy');
+        toast('Email copied');
+      }catch(e){
+        location.href = 'mailto:' + email;
+      }
+
+      area.remove();
+    }
+  });
+
+  /* Coordinated entrance and scroll reveals */
+  if(window.gsap && window.ScrollTrigger && !reduce){
+    gsap.registerPlugin(ScrollTrigger);
+
+    var intro = gsap.timeline({
+      defaults:{ease:'power3.out'}
+    });
+
+    intro
+      .from('.hero-kicker',{opacity:0,y:15,duration:.5})
+      .from('.hero-line > span',{
+        yPercent:115,duration:1.05,stagger:.1
+      },'-=.2')
+      .from('.hero-role,.hero-intro,.hero-actions,.social-row',{
+        opacity:0,y:18,duration:.65,stagger:.08
+      },'-=.55')
+      .from('.hero-visual',{
+        opacity:0,y:35,rotateY:-5,duration:1.1
+      },'-=1')
+      .from('.topo-node',{
+        opacity:0,scale:.92,transformOrigin:'center',
+        stagger:.08,duration:.4
+      },'-=.65')
+      .from('.hero-bottom > *',{
+        opacity:0,y:12,stagger:.06,duration:.5
+      },'-=.4');
+
+    $('[data-reveal]').forEach(function(element){
+      gsap.from(element,{
+        opacity:0,
+        y:45,
+        duration:.9,
+        ease:'power3.out',
+        scrollTrigger:{
+          trigger:element,
+          start:'top 86%',
+          once:true
+        }
+      });
+    });
+
+    $('[data-stagger]').forEach(function(group){
+      gsap.from(group.children,{
+        opacity:0,
+        y:30,
+        duration:.7,
+        stagger:.08,
+        ease:'power2.out',
+        scrollTrigger:{
+          trigger:group,
+          start:'top 84%',
+          once:true
+        }
+      });
+    });
+
+    gsap.to('.orb-a',{
+      y:340,
+      ease:'none',
+      scrollTrigger:{
+        trigger:body,
+        start:'top top',
+        end:'max',
+        scrub:1
+      }
+    });
+
+    gsap.to('.orb-b',{
+      y:-260,
+      ease:'none',
+      scrollTrigger:{
+        trigger:body,
+        start:'top top',
+        end:'max',
+        scrub:1
+      }
+    });
+
+    window.addEventListener('load', function(){
+      ScrollTrigger.refresh();
+    }, {once:true});
+  }
+
+  /* Desktop-only tilt, magnetism and skill-card lighting */
+  if(finePointer && !reduce){
+    $('.tilt').forEach(function(card){
+      card.addEventListener('pointermove', function(event){
+        var rect = card.getBoundingClientRect();
+        var x = (event.clientX - rect.left) / rect.width - .5;
+        var y = (event.clientY - rect.top) / rect.height - .5;
+
+        if(window.gsap){
+          gsap.to(card,{
+            rotateX:-y * 4,
+            rotateY:x * 5,
+            transformPerspective:1200,
+            duration:.45,
+            ease:'power2.out'
+          });
+        }else{
+          card.style.transform =
+            'perspective(1200px) rotateX(' + (-y * 4) +
+            'deg) rotateY(' + (x * 5) + 'deg)';
+        }
+      });
+
+      card.addEventListener('pointerleave', function(){
+        if(window.gsap){
+          gsap.to(card,{
+            rotateX:0,
+            rotateY:0,
+            duration:.7,
+            ease:'power3.out'
+          });
+        }else{
+          card.style.transform = 'none';
+        }
+      });
+    });
+
+    $('.magnetic').forEach(function(element){
+      element.addEventListener('pointermove', function(event){
+        var rect = element.getBoundingClientRect();
+        var x = event.clientX - rect.left - rect.width / 2;
+        var y = event.clientY - rect.top - rect.height / 2;
+
+        if(window.gsap){
+          gsap.to(element,{
+            x:x * .12,
+            y:y * .16,
+            duration:.3
+          });
+        }
+      });
+
+      element.addEventListener('pointerleave', function(){
+        if(window.gsap){
+          gsap.to(element,{
+            x:0,
+            y:0,
+            duration:.5,
+            ease:'elastic.out(1,.5)'
+          });
+        }
+      });
+    });
+
+    $('.skill-card').forEach(function(card){
+      card.addEventListener('pointermove', function(event){
+        var rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (event.clientX - rect.left) + 'px');
+        card.style.setProperty('--my', (event.clientY - rect.top) + 'px');
+      });
+    });
+  }
+
+  /* Lightweight animated depth field */
+  (function(){
+    var canvas = $('#field');
+    var context = canvas.getContext('2d');
+    if(!context) return;
+
+    var width = 0;
+    var height = 0;
+    var dpr = 1;
+    var points = [];
+    var last = 0;
+
+    function resize(){
+      dpr = Math.min(devicePixelRatio || 1, 1.5);
+      width = innerWidth;
+      height = innerHeight;
+
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      canvas.style.width = width + 'px';
+      canvas.style.height = height + 'px';
+
+      context.setTransform(dpr,0,0,dpr,0,0);
+
+      var count = width < 600 ? 15 : 28;
+      points = [];
+
+      for(var i = 0; i < count; i++){
+        points.push({
+          x:Math.random() * width,
+          y:Math.random() * height,
+          z:.3 + Math.random() * .7,
+          vx:(Math.random() - .5) * .08,
+          vy:(Math.random() - .5) * .08
+        });
+      }
+    }
+
+    function draw(time){
+      if(!reduce && time - last < 32){
+        requestAnimationFrame(draw);
+        return;
+      }
+
+      last = time;
+      context.clearRect(0,0,width,height);
+
+      var light = root.getAttribute('data-theme') === 'light';
+      context.strokeStyle = light
+        ? 'rgba(20,60,75,.055)'
+        : 'rgba(130,175,195,.045)';
+      context.lineWidth = 1;
+
+      var step = 100;
+
+      for(var x = 0; x < width; x += step){
+        context.beginPath();
+        context.moveTo(x,0);
+        context.lineTo(x,height);
+        context.stroke();
+      }
+
+      for(var y = 0; y < height; y += step){
+        context.beginPath();
+        context.moveTo(0,y);
+        context.lineTo(width,y);
+        context.stroke();
+      }
+
+      points.forEach(function(point){
+        if(!reduce){
+          point.x += point.vx * point.z;
+          point.y += point.vy * point.z;
+
+          if(point.x < 0 || point.x > width) point.vx *= -1;
+          if(point.y < 0 || point.y > height) point.vy *= -1;
+        }
+
+        context.fillStyle = light
+          ? 'rgba(20,100,110,.16)'
+          : 'rgba(107,231,229,' + (.07 + point.z * .09) + ')';
+
+        context.beginPath();
+        context.arc(point.x,point.y,point.z * 1.5,0,Math.PI * 2);
+        context.fill();
+      });
+
+      for(var i = 0; i < points.length; i++){
+        for(var j = i + 1; j < points.length; j++){
+          var a = points[i];
+          var b = points[j];
+          var dx = a.x - b.x;
+          var dy = a.y - b.y;
+          var distance = Math.sqrt(dx * dx + dy * dy);
+
+          if(distance < 135){
+            context.strokeStyle = light
+              ? 'rgba(20,90,105,.045)'
+              : 'rgba(107,231,229,' + ((1 - distance / 135) * .07) + ')';
+
+            context.beginPath();
+            context.moveTo(a.x,a.y);
+            context.lineTo(b.x,b.y);
+            context.stroke();
+          }
+        }
+      }
+
+      if(!reduce){
+        requestAnimationFrame(draw);
+      }
+    }
+
+    resize();
+
+    window.addEventListener('resize', function(){
+      resize();
+      if(reduce) draw(0);
+    }, {passive:true});
+
+    draw(0);
+  })();
+})();
+</script>
+</body>
+</html>
