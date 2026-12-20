@@ -213,7 +213,7 @@ img,svg{display:block;max-width:100%}
   display:grid;grid-template-columns:repeat(12,1fr);
   gap:24px;align-items:center;flex:1
 }
-.hero-copy{grid-column:1/8;position:relative;z-index:2}
+.hero-copy{grid-column:1/-1;position:relative;z-index:2}
 .eyebrow{
   font:11px "IBM Plex Mono";letter-spacing:.16em;text-transform:uppercase;
   color:var(--muted);display:flex;align-items:center;gap:12px
@@ -733,8 +733,7 @@ body{animation:pageIn .6s ease both}
   .nav{width:calc(100% - 40px)}
   .nav-links{gap:16px}
   .nav-cta{display:none}
-  .hero-copy{grid-column:1/8}
-  .hero-visual{grid-column:8/13}
+  .hero-copy{grid-column:1/-1}
   .hero h1{font-size:clamp(54px,7vw,78px)}
   .float-tag{right:-8px}
   .section-aside{grid-column:9/13}
@@ -1002,81 +1001,6 @@ body{animation:pageIn .6s ease both}
       </div>
     </div>
 
-    <div class="hero-visual">
-      <div class="topology" aria-label="Reference architecture: GitHub webhook to Jenkins, Docker Hub and AWS EC2, monitored by CloudWatch and SNS">
-        <div class="panel-top">
-          <span>REFERENCE TOPOLOGY / CI-CD</span>
-          <div class="window-dots"><i></i><i></i><i></i></div>
-        </div>
-
-        <svg viewBox="0 0 560 540" role="img" aria-label="Continuous integration and deployment path">
-          <g opacity=".45" stroke="var(--grid)">
-            <path d="M40 80H520M40 160H520M40 240H520M40 320H520M40 400H520M40 480H520"/>
-            <path d="M80 40V500M160 40V500M240 40V500M320 40V500M400 40V500M480 40V500"/>
-          </g>
-
-          <path class="topo-path" d="M143 128H213V206H262"/>
-          <path class="flow-path" d="M143 128H213V206H262"/>
-          <path class="topo-path" d="M374 206H430V128H446"/>
-          <path class="flow-path" d="M374 206H430V128H446"/>
-          <path class="topo-path" d="M318 250V306"/>
-          <path class="flow-path" d="M318 250V306"/>
-          <path class="topo-path" d="M373 355H430V290H461"/>
-          <path class="flow-path" d="M373 355H430V290H461"/>
-
-          <g class="topo-node">
-            <rect class="topo-box" x="48" y="91" width="96" height="74" rx="9"/>
-            <circle class="topo-icon" cx="74" cy="119" r="9"/>
-            <path class="topo-icon" d="M69 119h10m-5-5 5 5-5 5"/>
-            <text class="topo-label" x="91" y="121">GitHub</text>
-            <text class="topo-sub" x="65" y="147">PUSH / WEBHOOK</text>
-          </g>
-
-          <g class="topo-node">
-            <rect class="topo-box" x="262" y="166" width="112" height="84" rx="9"/>
-            <path class="topo-icon" d="M287 192h20m-16-7-6 7 6 7m11-14 6 7-6 7"/>
-            <text class="topo-label" x="278" y="218">Jenkins</text>
-            <text class="topo-sub" x="278" y="235">CONTROLLER</text>
-          </g>
-
-          <g class="topo-node">
-            <rect class="topo-box" x="446" y="91" width="82" height="74" rx="9"/>
-            <path class="topo-icon" d="M461 113h14v12h-14zm3-5h8v5m-11 17h20"/>
-            <text class="topo-label" x="461" y="147">Docker Hub</text>
-          </g>
-
-          <g class="topo-node">
-            <rect class="topo-box" x="234" y="306" width="139" height="99" rx="10" style="fill:color-mix(in srgb,var(--cyan) 7%,var(--panel));stroke:var(--cyan)"/>
-            <path class="topo-icon" d="M254 334c0-8 13-8 13-15 9-3 14 3 14 9 9 0 10 13 1 13h-28"/>
-            <text class="topo-label" x="255" y="365">AWS EC2</text>
-            <text class="topo-sub" x="255" y="383">FLASK :5000</text>
-            <circle class="topo-pulse" cx="349" cy="326" r="3"/>
-          </g>
-
-          <g class="topo-node">
-            <rect class="topo-box" x="415" y="250" width="113" height="83" rx="9"/>
-            <path class="topo-icon" d="M433 290v-13m8 13v-23m8 23v-33m8 33v-18"/>
-            <text class="topo-label" x="430" y="313">CloudWatch</text>
-          </g>
-
-          <g class="topo-node">
-            <rect class="topo-box" x="94" y="389" width="98" height="68" rx="9"/>
-            <path class="topo-icon" d="M112 410h18v14h-18zm3-5h12"/>
-            <text class="topo-label" x="112" y="442">Compose</text>
-          </g>
-
-          <path class="topo-path" d="M234 355H192"/>
-          <text class="topo-sub" x="44" y="493">COMMIT → BUILD → PUSH → DEPLOY → OBSERVE</text>
-        </svg>
-
-        <div class="topology-foot">
-          <div><small>TRIGGER</small><strong>GitHub webhook</strong></div>
-          <div><small>DEPLOYMENT</small><strong>Docker Compose</strong></div>
-          <div><small>VISIBILITY</small><strong>CloudWatch + SNS</strong></div>
-        </div>
-      </div>
-      <div class="float-tag"><b>04</b> documented pipeline stages</div>
-    </div>
   </div>
 
   <div class="shell hero-bottom">
